@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scorecards · SFH · North · Rural · Growing — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --header-bg:    #d0e0b4;
+  --header-border: rgba(60,100,30,.18);
+  --nav-pill:     #3a5626;
+  --green:        #2e7d32;
+  --green-dark:   #1b5e20;
+  --green-soft:   #e8f5e9;
+  --green-line:   #a5d6a7;
+  --page-bg:      #ffffff;
+  --surface:      #ffffff;
+  --surface-alt:  #f9fafb;
+  --border:       #e8ede4;
+  --border-mid:   #d0ddc8;
+  --text:         #111827;
+  --text-sub:     #4b5563;
+  --text-muted:   #6b7280;
+  --red-soft:     #fef2f2;
+  --red-line:     #fca5a5;
+  --red:          #dc2626;
+  --pill-radius:  100px;
+  --card-radius:  14px;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.05);
+  --shadow-md:    0 4px 16px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06);
+}
+
+body { font-family:'Outfit',sans-serif; background:var(--page-bg); color:var(--text); font-size:15px; line-height:1.6; }
+
+/* ═══ HEADER ═══ */
+.site-header { background:var(--header-bg); border-bottom:1px solid var(--header-border); position:sticky; top:0; z-index:200; }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 32px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; flex-shrink:0; }
+.logo-thumb { width:58px; height:46px; border-radius:7px; overflow:hidden; flex-shrink:0; position:relative; background:linear-gradient(135deg,#6fa840 0%,#4a7e28 45%,#2f5e14 100%); }
+.logo-thumb::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 18px); }
+.logo-name { font-size:20px; font-weight:800; color:var(--text); letter-spacing:-.4px; }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:500; padding:8px 22px; border-radius:var(--pill-radius); text-decoration:none; border:none; cursor:pointer; white-space:nowrap; transition:background .15s,transform .12s; }
+.nav-pill:hover { background:var(--green-dark); transform:translateY(-1px); }
+.lang-btn { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:7px 16px; font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; margin-left:4px; text-decoration:none; color:var(--text); }
+.lang-btn:hover { border-color:var(--green-line); }
+.flag { font-size:15px; } .chevron { font-size:9px; color:var(--text-muted); }
+
+/* ═══ BREADCRUMB ═══ */
+.breadcrumb-wrap { background:var(--surface-alt); border-bottom:1px solid var(--border); }
+.breadcrumb { max-width:1200px; margin:0 auto; padding:10px 32px; display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; }
+.breadcrumb a { color:var(--text-muted); text-decoration:none; }
+.breadcrumb a:hover { color:var(--green); text-decoration:underline; }
+.bc-sep { color:#c8d4c0; }
+.bc-now { color:var(--green); font-weight:600; }
+
+/* ═══ PROGRESS ═══ */
+.progress-bar { background:var(--surface-alt); border-bottom:1px solid var(--border); padding:14px 32px; }
+.progress-inner { max-width:1200px; margin:0 auto; }
+.progress-label { font-size:10.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:11px; }
+.progress-steps { display:flex; align-items:stretch; }
+.p-step { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:500; padding:7px 16px; background:#fff; border:1.5px solid var(--border); color:var(--text-muted); white-space:nowrap; }
+.p-step:first-child { border-radius:8px 0 0 8px; }
+.p-step + .p-step { border-left:none; }
+.p-step:last-child { border-radius:0 8px 8px 0; }
+.p-step.done { background:var(--green); color:#fff; border-color:var(--green); }
+.p-step.active { background:#fff; color:var(--green); border-color:var(--green); font-weight:700; }
+.p-dot { width:18px; height:18px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }
+.p-step.done .p-dot { background:rgba(255,255,255,.3); }
+.p-step.active .p-dot { background:var(--green); color:#fff; }
+
+/* ═══ PAGE HEADER ═══ */
+.page-header { max-width:1200px; margin:0 auto; padding:36px 32px 0; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.chip {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:12px; font-weight:600; padding:5px 13px;
+  border-radius:var(--pill-radius); border:1.5px solid transparent;
+}
+.chip-filled { background:var(--green); color:#fff; }
+.chip-outline { background:var(--surface); color:var(--green-dark); border-color:var(--green-line); }
+.page-header h1 { font-size:28px; font-weight:800; letter-spacing:-.5px; margin-bottom:8px; }
+.page-header .sub { font-size:14px; color:var(--text-sub); max-width:560px; }
+
+/* ═══ MAIN ═══ */
+.main { max-width:1200px; margin:0 auto; padding:28px 32px 64px; }
+
+/* ═══ FILTER CARD ═══ */
+.filter-card {
+  background:var(--surface-alt);
+  border:1.5px solid var(--border);
+  border-radius:var(--card-radius);
+  padding:22px 26px;
+  margin-bottom:22px;
+}
+.filter-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.filter-head-label { font-size:13px; font-weight:700; letter-spacing:.4px; color:var(--text); display:flex; align-items:center; gap:8px; }
+.filter-head-label span { font-size:15px; }
+.reset-btn {
+  background:none; border:1.5px solid var(--border); border-radius:var(--pill-radius);
+  padding:5px 15px; font-family:'Outfit',sans-serif; font-size:12.5px; font-weight:500;
+  color:var(--text-muted); cursor:pointer; transition:all .15s;
+}
+.reset-btn:hover { border-color:var(--green); color:var(--green); }
+.filter-fields { display:flex; gap:16px; flex-wrap:wrap; }
+.fgroup { display:flex; flex-direction:column; gap:6px; flex:1; min-width:170px; }
+.flabel { font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--text-muted); }
+.fselect {
+  height:40px; width:100%;
+  padding:0 34px 0 13px;
+  border:1.5px solid var(--border-mid);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--text);
+  font-family:'Outfit',sans-serif; font-size:14px; font-weight:500;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+  cursor:pointer; transition:border-color .15s;
+}
+.fselect:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(46,125,50,.12); }
+.fselect:hover { border-color:var(--green-line); }
+
+/* ═══ RESULT BAR ═══ */
+.result-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+.result-text { font-size:14px; color:var(--text-muted); }
+.result-text strong { color:var(--text); font-weight:700; }
+.dl-all {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--green); color:#fff;
+  text-decoration:none; font-size:13.5px; font-weight:600;
+  padding:9px 22px; border-radius:var(--pill-radius);
+  transition:background .15s,transform .12s;
+}
+.dl-all:hover { background:var(--green-dark); transform:translateY(-1px); }
+
+/* ═══ TABLE ═══ */
+.table-wrap {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--card-radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+table { width:100%; border-collapse:collapse; }
+thead th {
+  background:var(--surface-alt);
+  border-bottom:1.5px solid var(--border);
+  padding:12px 18px;
+  text-align:left;
+  font-size:11px; font-weight:700; letter-spacing:.9px; text-transform:uppercase;
+  color:var(--text-muted); white-space:nowrap; cursor:pointer; user-select:none;
+}
+thead th:hover { color:var(--green); }
+thead th.sorted { color:var(--green); }
+.sort-ic { margin-left:4px; opacity:.4; font-style:normal; }
+thead th.sorted .sort-ic { opacity:1; }
+
+tbody tr { border-bottom:1px solid var(--border); transition:background .1s; }
+tbody tr:last-child { border-bottom:none; }
+tbody tr:hover { background:#f6fbf6; }
+td { padding:13px 18px; font-size:14px; vertical-align:middle; }
+
+.age-pill {
+  display:inline-block;
+  background:var(--green-soft);
+  color:var(--green-dark);
+  border:1px solid var(--green-line);
+  border-radius:6px;
+  padding:3px 11px;
+  font-family:'DM Mono',monospace;
+  font-size:12.5px; font-weight:500;
+  white-space:nowrap;
+}
+.facade-tag {
+  display:inline-flex; align-items:center;
+  font-size:12.5px; font-weight:500;
+  padding:4px 11px; border-radius:6px;
+  background:var(--surface-alt);
+  border:1.5px solid var(--border);
+  color:var(--text-sub); white-space:nowrap;
+}
+.adj-text { font-size:14px; color:var(--text-sub); }
+.dl-btn {
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:'Outfit',sans-serif;
+  font-size:12.5px; font-weight:600;
+  padding:6px 15px; border-radius:var(--pill-radius);
+  text-decoration:none; cursor:pointer;
+  transition:all .15s; border:1.5px solid transparent;
+}
+.dl-pdf  { background:var(--red-soft);   color:var(--red);        border-color:var(--red-line); }
+.dl-pdf:hover  { background:#fee2e2; }
+.dl-xlsx { background:var(--green-soft); color:var(--green-dark); border-color:var(--green-line); }
+.dl-xlsx:hover { background:#c8e6c9; }
+.td-dl { display:flex; gap:8px; align-items:center; }
+
+/* empty */
+.empty-state { padding:60px 24px; text-align:center; color:var(--text-muted); }
+.empty-state .ei { font-size:40px; margin-bottom:14px; }
+.empty-state h3 { font-size:17px; font-weight:700; color:var(--text); margin-bottom:6px; }
+.empty-state p  { font-size:13.5px; }
+
+/* ═══ FOOTER ═══ */
+.site-footer { background:var(--header-bg); border-top:1px solid var(--header-border); padding:32px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-size:15px; font-weight:700; margin-bottom:5px; }
+.footer-left p  { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:12px; margin-top:4px; }
+.inst-badge { background:#fff; border:1.5px solid var(--border-mid); border-radius:7px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; } .badge-e3d { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:18px; border-top:1px solid var(--header-border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@media(max-width:900px) {
+  .header-nav .nav-pill { display:none; }
+  .filter-fields { flex-direction:column; }
+  .fgroup { min-width:100%; }
+  .table-wrap { overflow-x:auto; }
+  .footer-inner { flex-direction:column; }
+  .footer-right { align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="archetypes.html" class="logo">
+      <div class="logo-thumb"></div>
+      <span class="logo-name">HUB4LCA</span>
+    </a>
+    <nav class="header-nav">
+      <a href="#" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="nav-pill">Privacy Policy</a>
+      <a href="#" class="lang-btn">
+        <span class="flag">🇬🇧</span> English <span class="chevron">▾</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ BREADCRUMB ═══ -->
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb">
+    <a href="archetypes.html">Home</a>
+    <span class="bc-sep">›</span>
+    <a href="archetypes.html">Archetypes</a>
+    <span class="bc-sep">›</span>
+    <a href="archetypes.html">Residential</a>
+    <span class="bc-sep">›</span>
+    <a href="residential-nav.html">Single-Family Houses</a>
+    <span class="bc-sep">›</span>
+    <a href="residential-nav.html">North</a>
+    <span class="bc-sep">›</span>
+    <a href="residential-nav.html">Rural</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-now">Growing Municipality</span>
+  </nav>
+</div>
+
+<!-- ═══ PROGRESS ═══ -->
+<div class="progress-bar">
+  <div class="progress-inner">
+    <p class="progress-label">Your selection path</p>
+    <div class="progress-steps">
+      <div class="p-step done"><span class="p-dot">✓</span> Residential</div>
+      <div class="p-step done"><span class="p-dot">✓</span> SFH</div>
+      <div class="p-step done"><span class="p-dot">✓</span> North</div>
+      <div class="p-step done"><span class="p-dot">✓</span> Rural</div>
+      <div class="p-step done"><span class="p-dot">✓</span> Growing</div>
+      <div class="p-step active"><span class="p-dot">6</span> Scorecards</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE HEADER ═══ -->
+<div class="page-header">
+  <div class="chips">
+    <span class="chip chip-filled">Single-Family Houses</span>
+    <span class="chip chip-filled">North Germany</span>
+    <span class="chip chip-outline">Rural · &lt; 50,000 inhabitants</span>
+    <span class="chip chip-outline">📈 Growing Municipality</span>
+  </div>
+  <h1>Post-Simulation Scorecards</h1>
+  <p class="sub">Filter by age class, adjacency type, or facade construction to find the archetype that best matches your building — then download the PDF scorecard or raw XLSX data.</p>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+  <!-- Filter -->
+  <div class="filter-card">
+    <div class="filter-head">
+      <span class="filter-head-label"><span>🔍</span> Filter archetypes</span>
+      <button class="reset-btn" onclick="resetFilters()">Reset all</button>
+    </div>
+    <div class="filter-fields">
+      <div class="fgroup">
+        <label class="flabel" for="f-age">Age Class</label>
+        <select class="fselect" id="f-age" onchange="applyFilters()">
+          <option value="">All age classes</option>
+          <option>pre-1918</option>
+          <option>1919 – 1948</option>
+          <option>1949 – 1957</option>
+          <option>1958 – 1968</option>
+          <option>1969 – 1978</option>
+          <option>1979 – 1983</option>
+          <option>1984 – 1994</option>
+          <option>1995 – 2001</option>
+          <option>2002 – 2009</option>
+          <option>2010+</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label class="flabel" for="f-adj">Adjacency Type</label>
+        <select class="fselect" id="f-adj" onchange="applyFilters()">
+          <option value="">All types</option>
+          <option>Detached</option>
+          <option>Semi-Detached</option>
+          <option>Terraced</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label class="flabel" for="f-fac">Facade Construction</label>
+        <select class="fselect" id="f-fac" onchange="applyFilters()">
+          <option value="">All facades</option>
+          <option>Massive Monolithic</option>
+          <option>Massive Double</option>
+          <option>Lightweight Timber</option>
+          <option>Lightweight Wooden</option>
+          <option>Concrete Prefab</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result bar -->
+  <div class="result-bar">
+    <p class="result-text">Showing <strong id="rc">72</strong> of <strong>72</strong> archetypes</p>
+    <a href="https://zenodo.org/records/18984314" target="_blank" class="dl-all">⬇ &nbsp;Download All (Zenodo)</a>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th onclick="srt(0)">Age Class <em class="sort-ic">↕</em></th>
+          <th onclick="srt(1)">Adjacency <em class="sort-ic">↕</em></th>
+          <th onclick="srt(2)">Facade Type <em class="sort-ic">↕</em></th>
+          <th>Scorecard PDF</th>
+          <th>Raw Data</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty" style="display:none">
+      <div class="ei">🔍</div>
+      <h3>No archetypes match your filters</h3>
+      <p>Adjust or reset the filters above to see results.</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact">
+        <a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> |
+        <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  {age:"pre-1918",    adj:"Detached",      fac:"Massive Monolithic"},
+  {age:"pre-1918",    adj:"Detached",      fac:"Massive Double"},
+  {age:"pre-1918",    adj:"Semi-Detached", fac:"Massive Monolithic"},
+  {age:"pre-1918",    adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"pre-1918",    adj:"Terraced",      fac:"Massive Monolithic"},
+  {age:"pre-1918",    adj:"Terraced",      fac:"Massive Double"},
+  {age:"1919 – 1948", adj:"Detached",      fac:"Massive Monolithic"},
+  {age:"1919 – 1948", adj:"Detached",      fac:"Massive Double"},
+  {age:"1919 – 1948", adj:"Semi-Detached", fac:"Massive Monolithic"},
+  {age:"1919 – 1948", adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"1919 – 1948", adj:"Terraced",      fac:"Massive Monolithic"},
+  {age:"1919 – 1948", adj:"Terraced",      fac:"Massive Double"},
+  {age:"1949 – 1957", adj:"Detached",      fac:"Massive Double"},
+  {age:"1949 – 1957", adj:"Detached",      fac:"Lightweight Wooden"},
+  {age:"1949 – 1957", adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"1949 – 1957", adj:"Semi-Detached", fac:"Lightweight Wooden"},
+  {age:"1949 – 1957", adj:"Terraced",      fac:"Massive Double"},
+  {age:"1949 – 1957", adj:"Terraced",      fac:"Lightweight Wooden"},
+  {age:"1958 – 1968", adj:"Detached",      fac:"Massive Double"},
+  {age:"1958 – 1968", adj:"Detached",      fac:"Lightweight Wooden"},
+  {age:"1958 – 1968", adj:"Detached",      fac:"Concrete Prefab"},
+  {age:"1958 – 1968", adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"1958 – 1968", adj:"Semi-Detached", fac:"Concrete Prefab"},
+  {age:"1958 – 1968", adj:"Terraced",      fac:"Massive Double"},
+  {age:"1958 – 1968", adj:"Terraced",      fac:"Concrete Prefab"},
+  {age:"1969 – 1978", adj:"Detached",      fac:"Concrete Prefab"},
+  {age:"1969 – 1978", adj:"Detached",      fac:"Lightweight Wooden"},
+  {age:"1969 – 1978", adj:"Detached",      fac:"Massive Double"},
+  {age:"1969 – 1978", adj:"Semi-Detached", fac:"Concrete Prefab"},
+  {age:"1969 – 1978", adj:"Semi-Detached", fac:"Lightweight Wooden"},
+  {age:"1969 – 1978", adj:"Terraced",      fac:"Concrete Prefab"},
+  {age:"1969 – 1978", adj:"Terraced",      fac:"Lightweight Wooden"},
+  {age:"1969 – 1978", adj:"Terraced",      fac:"Massive Double"},
+  {age:"1979 – 1983", adj:"Detached",      fac:"Concrete Prefab"},
+  {age:"1979 – 1983", adj:"Detached",      fac:"Lightweight Timber"},
+  {age:"1979 – 1983", adj:"Detached",      fac:"Massive Double"},
+  {age:"1979 – 1983", adj:"Semi-Detached", fac:"Concrete Prefab"},
+  {age:"1979 – 1983", adj:"Semi-Detached", fac:"Lightweight Timber"},
+  {age:"1979 – 1983", adj:"Terraced",      fac:"Concrete Prefab"},
+  {age:"1979 – 1983", adj:"Terraced",      fac:"Lightweight Timber"},
+  {age:"1984 – 1994", adj:"Detached",      fac:"Lightweight Timber"},
+  {age:"1984 – 1994", adj:"Detached",      fac:"Massive Double"},
+  {age:"1984 – 1994", adj:"Detached",      fac:"Concrete Prefab"},
+  {age:"1984 – 1994", adj:"Semi-Detached", fac:"Lightweight Timber"},
+  {age:"1984 – 1994", adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"1984 – 1994", adj:"Terraced",      fac:"Lightweight Timber"},
+  {age:"1984 – 1994", adj:"Terraced",      fac:"Massive Double"},
+  {age:"1995 – 2001", adj:"Detached",      fac:"Lightweight Timber"},
+  {age:"1995 – 2001", adj:"Detached",      fac:"Massive Double"},
+  {age:"1995 – 2001", adj:"Semi-Detached", fac:"Lightweight Timber"},
+  {age:"1995 – 2001", adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"1995 – 2001", adj:"Terraced",      fac:"Lightweight Timber"},
+  {age:"1995 – 2001", adj:"Terraced",      fac:"Massive Double"},
+  {age:"2002 – 2009", adj:"Detached",      fac:"Lightweight Timber"},
+  {age:"2002 – 2009", adj:"Detached",      fac:"Massive Double"},
+  {age:"2002 – 2009", adj:"Detached",      fac:"Lightweight Wooden"},
+  {age:"2002 – 2009", adj:"Semi-Detached", fac:"Lightweight Timber"},
+  {age:"2002 – 2009", adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"2002 – 2009", adj:"Terraced",      fac:"Lightweight Timber"},
+  {age:"2002 – 2009", adj:"Terraced",      fac:"Massive Double"},
+  {age:"2002 – 2009", adj:"Terraced",      fac:"Lightweight Wooden"},
+  {age:"2010+",       adj:"Detached",      fac:"Lightweight Timber"},
+  {age:"2010+",       adj:"Detached",      fac:"Massive Double"},
+  {age:"2010+",       adj:"Detached",      fac:"Lightweight Wooden"},
+  {age:"2010+",       adj:"Detached",      fac:"Concrete Prefab"},
+  {age:"2010+",       adj:"Semi-Detached", fac:"Lightweight Timber"},
+  {age:"2010+",       adj:"Semi-Detached", fac:"Massive Double"},
+  {age:"2010+",       adj:"Semi-Detached", fac:"Lightweight Wooden"},
+  {age:"2010+",       adj:"Semi-Detached", fac:"Concrete Prefab"},
+  {age:"2010+",       adj:"Terraced",      fac:"Lightweight Timber"},
+  {age:"2010+",       adj:"Terraced",      fac:"Massive Double"},
+  {age:"2010+",       adj:"Terraced",      fac:"Lightweight Wooden"},
+  {age:"2010+",       adj:"Terraced",      fac:"Concrete Prefab"},
+];
+
+function render(rows){
+  const tb=document.getElementById('tbody');
+  const em=document.getElementById('empty');
+  document.getElementById('rc').textContent=rows.length;
+  if(!rows.length){tb.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  tb.innerHTML=rows.map(r=>`
+    <tr>
+      <td><span class="age-pill">${r.age}</span></td>
+      <td><span class="adj-text">${r.adj}</span></td>
+      <td><span class="facade-tag">${r.fac}</span></td>
+      <td><div class="td-dl">
+        <a href="#" class="dl-btn dl-pdf">
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v3a1 1 0 01-1 1H3a1 1 0 01-1-1V9M7 1v8M4 6l3 3 3-3"/></svg>
+          PDF
+        </a>
+      </div></td>
+      <td><div class="td-dl">
+        <a href="#" class="dl-btn dl-xlsx">
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v3a1 1 0 01-1 1H3a1 1 0 01-1-1V9M7 1v8M4 6l3 3 3-3"/></svg>
+          XLSX
+        </a>
+      </div></td>
+    </tr>`).join('');
+}
+
+function applyFilters(){
+  const a=document.getElementById('f-age').value;
+  const b=document.getElementById('f-adj').value;
+  const c=document.getElementById('f-fac').value;
+  render(DATA.filter(r=>(!a||r.age===a)&&(!b||r.adj===b)&&(!c||r.fac===c)));
+}
+
+function resetFilters(){
+  ['f-age','f-adj','f-fac'].forEach(id=>document.getElementById(id).value='');
+  render(DATA);
+}
+
+let sd={};
+function srt(col){
+  const k=['age','adj','fac'][col];
+  sd[col]=!sd[col];
+  const sorted=[...DATA].sort((a,b)=>sd[col]?a[k].localeCompare(b[k]):b[k].localeCompare(a[k]));
+  document.querySelectorAll('thead th').forEach((th,i)=>{
+    th.classList.toggle('sorted',i===col);
+    const ic=th.querySelector('.sort-ic');
+    if(ic)ic.textContent=i===col?(sd[col]?' ↑':' ↓'):' ↕';
+  });
+  render(sorted);
+}
+
+render(DATA);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Effects — HUB4LCA Design Lab</title>
+  <meta name="description" content="Explore 7 interactive background effect demos for the HUB4LCA district archetype explorer. Compare torch, parallax, glow, ken-burns and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0e1510;
+      --bg2:#111a12;
+      --card-bg:rgba(255,255,255,0.04);
+      --card-hover:rgba(255,255,255,0.07);
+      --border:rgba(255,255,255,0.08);
+      --border-hover:rgba(100,220,80,0.35);
+      --green:#6edb4f;
+      --green-dim:#4a9c35;
+      --green-glow:rgba(110,219,79,0.15);
+      --text:#e8f0e4;
+      --text-sub:rgba(232,240,228,0.62);
+      --text-muted:rgba(232,240,228,0.38);
+      --pill-radius:100px;
+    }
+    @keyframes gradBg{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(22px)}
+      to{opacity:1;transform:none}
+    }
+    @keyframes borderGlow{
+      0%,100%{opacity:0.5}
+      50%{opacity:1}
+    }
+    html{
+      background:#0e1510;
+      min-height:100%;
+    }
+    body{
+      font-family:'Outfit',sans-serif;
+      color:var(--text);
+      font-size:15px;
+      line-height:1.6;
+      min-height:100vh;
+      background:
+        radial-gradient(ellipse 900px 600px at 20% 10%, rgba(46,125,50,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 700px 500px at 80% 80%, rgba(100,200,60,0.08) 0%, transparent 70%),
+        #0e1510;
+    }
+    /* ─── Header ─── */
+    .site-header{
+      background:rgba(14,21,16,0.88);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      position:sticky;top:0;z-index:200;
+    }
+    .header-inner{
+      max-width:1160px;margin:0 auto;padding:0 32px;
+      height:64px;display:flex;align-items:center;gap:16px;
+    }
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo-thumb{width:48px;height:38px;border-radius:8px;overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,0.1)}
+    .logo-thumb img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+    .logo-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--text)}
+    .header-tag{margin-left:auto;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);background:rgba(110,219,79,0.1);border:1px solid rgba(110,219,79,0.2);padding:4px 14px;border-radius:var(--pill-radius)}
+    /* ─── Hero ─── */
+    .hero{
+      max-width:860px;margin:0 auto;padding:80px 32px 56px;
+      text-align:center;
+      animation:fadeUp 0.5s 0.05s ease both;
+    }
+    .hero-eyebrow{
+      font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+      letter-spacing:2.5px;text-transform:uppercase;
+      color:var(--green);
+      background:rgba(110,219,79,0.08);
+      border:1px solid rgba(110,219,79,0.18);
+      display:inline-block;padding:4px 16px;border-radius:var(--pill-radius);
+      margin-bottom:28px;
+    }
+    .hero h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:62px;font-weight:300;line-height:1.08;
+      letter-spacing:-1.5px;margin-bottom:20px;color:var(--text);
+    }
+    .hero h1 em{font-style:italic;color:var(--green)}
+    .hero p{
+      font-size:16px;color:var(--text-sub);line-height:1.8;
+      max-width:540px;margin:0 auto;
+    }
+    /* ─── Grid ─── */
+    .grid-section{max-width:1160px;margin:0 auto 100px;padding:0 32px}
+    .grid-label{
+      font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;
+      text-transform:uppercase;color:var(--text-muted);margin-bottom:24px;
+    }
+    .effects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:20px;
+    }
+    /* ─── Effect Card ─── */
+    .fx-card{
+      background:var(--card-bg);
+      border:1.5px solid var(--border);
+      border-radius:20px;
+      padding:32px 28px 28px;
+      display:flex;flex-direction:column;gap:0;
+      text-decoration:none;color:inherit;
+      position:relative;overflow:hidden;
+      transition:background 0.25s,border-color 0.25s,transform 0.3s cubic-bezier(0.22,1,0.36,1),box-shadow 0.3s;
+      cursor:pointer;
+    }
+    .fx-card::before{
+      content:'';position:absolute;inset:-1.5px;border-radius:21px;
+      padding:1.5px;
+      background:conic-gradient(from var(--angle,0deg),transparent 30%,rgba(110,219,79,0.7) 50%,transparent 70%);
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:destination-out;mask-composite:exclude;
+      opacity:0;transition:opacity 0.3s;
+      pointer-events:none;
+    }
+    .fx-card:hover::before{opacity:1}
+    .fx-card:hover{
+      background:var(--card-hover);
+      border-color:transparent;
+      transform:translateY(-6px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(110,219,79,0.12);
+    }
+    .fx-card:nth-child(1){animation:fadeUp 0.45s 0.15s ease both}
+    .fx-card:nth-child(2){animation:fadeUp 0.45s 0.22s ease both}
+    .fx-card:nth-child(3){animation:fadeUp 0.45s 0.29s ease both}
+    .fx-card:nth-child(4){animation:fadeUp 0.45s 0.36s ease both}
+    .fx-card:nth-child(5){animation:fadeUp 0.45s 0.43s ease both}
+    .fx-card:nth-child(6){animation:fadeUp 0.45s 0.50s ease both}
+    .fx-card:nth-child(7){animation:fadeUp 0.45s 0.57s ease both}
+
+    .fx-num{
+      font-family:'DM Mono',monospace;
+      font-size:11px;font-weight:700;letter-spacing:1.5px;
+      color:var(--green);
+      background:rgba(110,219,79,0.1);
+      border:1px solid rgba(110,219,79,0.2);
+      display:inline-flex;align-items:center;justify-content:center;
+      width:32px;height:32px;border-radius:8px;
+      margin-bottom:20px;flex-shrink:0;
+    }
+    .fx-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:24px;font-weight:600;letter-spacing:-0.2px;
+      line-height:1.2;margin-bottom:10px;color:var(--text);
+    }
+    .fx-desc{
+      font-size:13.5px;color:var(--text-sub);
+      line-height:1.72;flex:1;margin-bottom:20px;
+    }
+    .fx-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+    .fx-tag{
+      font-family:'DM Mono',monospace;
+      font-size:10px;font-weight:500;letter-spacing:0.8px;
+      text-transform:uppercase;
+      padding:3px 10px;border-radius:var(--pill-radius);
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      color:var(--text-muted);
+    }
+    .fx-tag.tag-interactive{background:rgba(110,219,79,0.08);border-color:rgba(110,219,79,0.2);color:var(--green)}
+    .fx-tag.tag-passive{background:rgba(180,160,100,0.08);border-color:rgba(180,160,100,0.18);color:rgba(220,200,140,0.8)}
+    .fx-tag.tag-no-image{background:rgba(120,100,200,0.08);border-color:rgba(120,100,200,0.18);color:rgba(180,160,240,0.8)}
+    .fx-tag.tag-css{background:rgba(60,150,220,0.08);border-color:rgba(60,150,220,0.18);color:rgba(100,180,240,0.8)}
+    .fx-tag.tag-baseline{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08);color:var(--text-muted)}
+
+    .fx-open{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:14px;font-weight:600;color:var(--green);
+      text-decoration:none;
+      transition:gap 0.2s cubic-bezier(0.22,1,0.36,1);
+    }
+    .fx-open .arrow{
+      display:inline-block;font-size:16px;
+      transition:transform 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .fx-card:hover .fx-open .arrow{transform:translateX(5px)}
+    /* ─── Footer ─── */
+    .page-footer{
+      border-top:1px solid rgba(255,255,255,0.06);
+      padding:32px;text-align:center;
+      font-family:'DM Mono',monospace;font-size:11px;
+      color:var(--text-muted);letter-spacing:1px;
+    }
+    .page-footer span{color:var(--green)}
+    @media(max-width:680px){
+      .hero h1{font-size:44px}
+      .grid-section{padding:0 16px}
+      .effects-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <div id="shared-header"></div>
+
+  <section class="hero">
+    <div class="hero-eyebrow">UI Effects Explorer</div>
+    <h1>Background<br><em>Effects</em></h1>
+    <p>Seven approaches to ambient background imagery — from interactive torch reveals to passive cinematic pans. Compare and choose the right feel for the final design.</p>
+  </section>
+
+  <section class="grid-section">
+    <p class="grid-label">All Effects — 7 variants</p>
+    <div class="effects-grid">
+
+      <!-- 0 · Original -->
+      <a href="0-original.html" class="fx-card">
+        <div class="fx-num">0</div>
+        <div class="fx-title">Original (No Effect)</div>
+        <p class="fx-desc">Clean animated gradient only — the baseline design with no image overlay whatsoever. Establishes the pure visual identity before any texture is added.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-baseline">Baseline</span>
+          <span class="fx-tag tag-no-image">No Image</span>
+          <span class="fx-tag tag-passive">Passive</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 1 · Torch -->
+      <a href="1-torch.html" class="fx-card">
+        <div class="fx-num">1</div>
+        <div class="fx-title">Torch Circle</div>
+        <p class="fx-desc">A hard 200 px circle follows the cursor, revealing the background image like a torch in the dark. Dramatic and gamified — image is invisible until the user moves.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-interactive">Interactive</span>
+          <span class="fx-tag">CSS Mask</span>
+          <span class="fx-tag">High Contrast</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 2 · Parallax -->
+      <a href="2-parallax.html" class="fx-card">
+        <div class="fx-num">2</div>
+        <div class="fx-title">Mouse Parallax</div>
+        <p class="fx-desc">The image drifts gently in the opposite direction of the mouse at 8 % opacity, creating a subtle depth illusion. Always visible, always in motion when you move.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-interactive">Interactive</span>
+          <span class="fx-tag">Lerp</span>
+          <span class="fx-tag">Depth</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 3 · Glow -->
+      <a href="3-glow.html" class="fx-card">
+        <div class="fx-num">3</div>
+        <div class="fx-title">Ambient Green Glow</div>
+        <p class="fx-desc">No image at all. A large soft green radial light follows the cursor, illuminating the gradient behind the UI. Elegant and performant — pure canvas light painting.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-interactive">Interactive</span>
+          <span class="fx-tag tag-no-image">No Image</span>
+          <span class="fx-tag">Lerp</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 4 · Always-On -->
+      <a href="4-always-on.html" class="fx-card">
+        <div class="fx-num">4</div>
+        <div class="fx-title">Always-On Texture</div>
+        <p class="fx-desc">Image permanently visible at 6 % opacity with zero interaction. The simplest, most reliable approach — adds organic texture without any cognitive overhead.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-passive">Passive</span>
+          <span class="fx-tag tag-css">CSS Only</span>
+          <span class="fx-tag">Low Opacity</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 5 · Ken Burns -->
+      <a href="5-ken-burns.html" class="fx-card">
+        <div class="fx-num">5</div>
+        <div class="fx-title">Ken Burns Pan</div>
+        <p class="fx-desc">Image slowly pans and zooms over 32 seconds at 9 % opacity. Cinematic and ambient — the page feels alive without demanding any user interaction.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-passive">Passive</span>
+          <span class="fx-tag tag-css">CSS Only</span>
+          <span class="fx-tag">Cinematic</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 6 · Ellipse -->
+      <a href="6-ellipse.html" class="fx-card">
+        <div class="fx-num">6</div>
+        <div class="fx-title">Soft Feathered Ellipse</div>
+        <p class="fx-desc">A large 520 × 400 px ellipse with feathered, multi-stop edges follows the cursor. Much softer than the torch — reveals more image area with a natural vignette fall-off.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-interactive">Interactive</span>
+          <span class="fx-tag">CSS Mask</span>
+          <span class="fx-tag">Feathered</span>
+          <span class="fx-tag">Lerp</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 7 · Contour Highlight -->
+      <a href="7-contour-highlight.html" class="fx-card">
+        <div class="fx-num">7</div>
+        <div class="fx-title">Contour Highlight</div>
+        <p class="fx-desc">An SVG displacement filter warps the cursor circle into an organic, noise-driven blob — no hard edges. Soft-light blending means the image reads as a gentle background highlight, not a torch. The gradient brightens where image luminance is high.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-interactive">Interactive</span>
+          <span class="fx-tag">SVG Blob</span>
+          <span class="fx-tag">Soft-Light</span>
+          <span class="fx-tag">Lerp</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+      <!-- 8 · Building Reveal -->
+      <a href="8-building-reveal.html" class="fx-card">
+        <div class="fx-num">8</div>
+        <div class="fx-title">Building Reveal</div>
+        <p class="fx-desc">Canvas BFS flood fill — samples the pixel colour under your cursor and expands outward through connected pixels of similar colour. Each building roof has its own colour, so hovering one house reveals only that building's exact footprint. No pre-drawn masks.</p>
+        <div class="fx-tags">
+          <span class="fx-tag tag-interactive">Interactive</span>
+          <span class="fx-tag">Flood Fill</span>
+          <span class="fx-tag">Pixel Sampling</span>
+          <span class="fx-tag">Canvas</span>
+        </div>
+        <span class="fx-open">Open <span class="arrow">→</span></span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <span>HUB4LCA</span> · Design Lab · Background Effects Explorer
+  </footer>
+
+  <script src="layout.js"></script>
+</body>
+</html>

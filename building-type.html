@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Building Type — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --header-bg:#d0e0b4;--header-border:rgba(60,100,30,.18);--nav-pill:#3a5626;
+  --green:#2e7d32;--green-dark:#1b5e20;--green-soft:#e8f5e9;--green-line:#a5d6a7;
+  --page-bg:#ffffff;--surface:#ffffff;--surface-alt:#f9fafb;
+  --border:#e8ede4;--border-mid:#d0ddc8;--text:#111827;--text-sub:#4b5563;--text-muted:#6b7280;
+  --pill-radius:100px;--card-radius:14px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05);
+  --shadow-md:0 4px 16px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.06);
+}
+body{font-family:'Outfit',sans-serif;background:var(--page-bg);color:var(--text);font-size:15px;line-height:1.6}
+.site-header{background:var(--header-bg);border-bottom:1px solid var(--header-border);position:sticky;top:0;z-index:200}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-thumb{width:58px;height:46px;border-radius:7px;overflow:hidden;flex-shrink:0;position:relative;background:linear-gradient(135deg,#6fa840 0%,#4a7e28 45%,#2f5e14 100%)}
+.logo-thumb::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 18px)}
+.logo-name{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.4px}
+.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-pill{background:var(--nav-pill);color:#fff;font-size:13.5px;font-weight:500;padding:8px 22px;border-radius:var(--pill-radius);text-decoration:none;transition:background .15s}
+.nav-pill:hover{background:var(--green-dark)}
+.lang-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--border-mid);border-radius:var(--pill-radius);padding:7px 16px;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;color:var(--text)}
+.breadcrumb-wrap{background:var(--surface-alt);border-bottom:1px solid var(--border)}
+.breadcrumb{max-width:1200px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted);flex-wrap:wrap}
+.breadcrumb a{color:var(--text-muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--green);text-decoration:underline}
+.bc-sep{color:#c8d4c0}.bc-now{color:var(--green);font-weight:600}
+.progress-bar{background:var(--surface-alt);border-bottom:1px solid var(--border);padding:14px 32px}
+.progress-inner{max-width:1200px;margin:0 auto}
+.progress-label{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:11px}
+.progress-steps{display:flex;align-items:stretch}
+.p-step{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;padding:7px 16px;background:#fff;border:1.5px solid var(--border);color:var(--text-muted);white-space:nowrap}
+.p-step:first-child{border-radius:8px 0 0 8px}
+.p-step+.p-step{border-left:none}
+.p-step:last-child{border-radius:0 8px 8px 0}
+.p-step.done{background:var(--green);color:#fff;border-color:var(--green)}
+.p-step.active{background:#fff;color:var(--green);border-color:var(--green);font-weight:700}
+.p-step.pending{color:#bcc9b4}
+.p-dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.p-step.done .p-dot{background:rgba(255,255,255,.3);color:#fff}
+.p-step.active .p-dot{background:var(--green);color:#fff}
+.p-step.pending .p-dot{background:var(--border);color:#bcc9b4}
+.page-hd{max-width:1200px;margin:0 auto;padding:44px 32px 0}
+.page-hd h1{font-size:30px;font-weight:800;letter-spacing:-.6px;margin-bottom:8px}
+.page-hd p{font-size:14.5px;color:var(--text-sub);max-width:520px;line-height:1.65}
+.content{max-width:1200px;margin:36px auto 80px;padding:0 32px}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.type-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--card-radius);padding:32px 26px 28px;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .18s;position:relative;overflow:visible}
+/* green top bar removed — straight line conflicts with rounded corners */
+.type-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--green-line)}
+.type-count{position:absolute;top:18px;right:18px;background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);font-family:'DM Mono',monospace;font-size:11px;font-weight:500;padding:3px 10px;border-radius:var(--pill-radius)}
+.type-icon{width:52px;height:52px;background:var(--green-soft);border:1.5px solid var(--green-line);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:background .2s,border-color .2s}
+.type-card:hover .type-icon{background:var(--green);border-color:var(--green)}
+.type-icon svg{width:26px;height:26px;fill:var(--green);transition:fill .2s}
+.type-card:hover .type-icon svg{fill:#fff}
+.type-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:5px;letter-spacing:-.3px}
+.type-abbr{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--text-muted);margin-bottom:12px;letter-spacing:.5px}
+.type-desc{font-size:13.5px;color:var(--text-sub);line-height:1.65;flex:1;margin-bottom:20px}
+.type-cta{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--green)}
+.type-cta-arrow{transition:transform .2s}
+.type-card:hover .type-cta-arrow{transform:translateX(5px)}
+/* Hover image tooltip — image only, full image shown */
+.card-tooltip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(8px) scale(.97);width:280px;border-radius:14px;border:1.5px solid var(--border-mid);box-shadow:0 8px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.07);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:300;overflow:hidden;filter:drop-shadow(0 12px 28px rgba(40,70,30,.15))}
+.type-card:hover .card-tooltip{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.card-tooltip-img{width:100%;height:auto;display:block}
+.card-tooltip-arrow{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff;border-right:1.5px solid var(--border-mid);border-bottom:1.5px solid var(--border-mid)}
+.back-section{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--border)}
+.back-lbl{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px}
+.back-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.back-card{display:flex;align-items:center;gap:12px;background:var(--surface-alt);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:inherit;transition:border-color .18s,background .18s}
+.back-card:hover{border-color:var(--green-line);background:var(--green-soft)}
+.back-icon{font-size:18px;flex-shrink:0}
+.back-text h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.back-text p{font-size:11.5px;color:var(--text-muted)}
+.site-footer{background:var(--header-bg);border-top:1px solid var(--header-border);padding:32px}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.footer-left h4{font-size:15px;font-weight:700;margin-bottom:5px}
+.footer-left p{font-size:13px;color:var(--text-sub);line-height:1.75}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.footer-contact{font-size:13px;color:var(--text-sub)}
+.footer-contact a{color:var(--green);text-decoration:none;font-weight:500}
+.footer-logos{display:flex;gap:12px}
+.inst-badge{background:#fff;border:1.5px solid var(--border-mid);border-radius:7px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.4px}
+.badge-rwth{color:#003366}.badge-e3d{color:var(--green-dark)}
+.footer-bottom{max-width:1200px;margin:20px auto 0;padding-top:18px;border-top:1px solid var(--header-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted)}
+.footer-bottom a{color:var(--green);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.type-card{animation:fadeUp .4s ease both}
+.type-card:nth-child(1){animation-delay:.05s}
+.type-card:nth-child(2){animation-delay:.13s}
+.type-card:nth-child(3){animation-delay:.21s}
+@media(max-width:900px){.type-grid{grid-template-columns:1fr}.back-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.header-nav .nav-pill{display:none}.page-hd,.content{padding-left:16px;padding-right:16px}.progress-bar{padding-left:16px;padding-right:16px}.progress-steps{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="archetypes.html" class="logo"><div class="logo-thumb"></div><span class="logo-name">HUB4LCA</span></a>
+    <nav class="header-nav">
+      <a href="scorecard-endpoint.html" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a><a href="#" class="nav-pill">The Institute</a><a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb">
+    <a href="archetypes.html">Home</a><span class="bc-sep">›</span>
+    <a href="archetypes.html">Building Archetypes</a><span class="bc-sep">›</span>
+    <a href="category-select.html">Residential</a><span class="bc-sep">›</span>
+    <span class="bc-now">Building Type</span>
+  </nav>
+</div>
+<div class="progress-bar">
+  <div class="progress-inner">
+    <p class="progress-label">Your selection path</p>
+    <div class="progress-steps">
+      <div class="p-step done"><span class="p-dot">✓</span> Residential</div>
+      <div class="p-step active"><span class="p-dot">2</span> Building Type</div>
+      <div class="p-step pending"><span class="p-dot">3</span> Region</div>
+      <div class="p-step pending"><span class="p-dot">4</span> Municipality Size</div>
+      <div class="p-step pending"><span class="p-dot">5</span> Scorecards</div>
+    </div>
+  </div>
+</div>
+<div class="page-hd">
+  <h1>Select Building Type</h1>
+  <p>Choose a residential building typology to explore its archetype dataset. All types cover North, South and East Germany across all age classes.</p>
+</div>
+<div class="content">
+  <div class="type-grid">
+
+    <a href="region-select.html" class="type-card">
+      <div class="card-tooltip" role="tooltip">
+        <img src="images/SFH.png" alt="Single Family House" class="card-tooltip-img">
+        <div class="card-tooltip-arrow"></div>
+      </div>
+      <div class="type-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+      <h3 class="type-title">Single-Family Houses</h3>
+      <p class="type-abbr">SFH — Einfamilienhaus (EFH)</p>
+      <p class="type-desc">Detached and semi-detached residential buildings designed for a single household. The most common German residential archetype category, covering all construction periods from pre-1918 to 2010+.</p>
+      <div class="type-cta">Select &amp; continue <span class="type-cta-arrow">→</span></div>
+    </a>
+
+    <a href="region-select.html" class="type-card">
+      <div class="card-tooltip" role="tooltip">
+        <img src="images/MFH.png" alt="Multi-Family House" class="card-tooltip-img">
+        <div class="card-tooltip-arrow"></div>
+      </div>
+      <div class="type-icon"><svg viewBox="0 0 24 24"><path d="M17 11V3H7v4H3v14h8v-4h2v4h8V11h-4zm-6 4H9v-2h2v2zm0-4H9V9h2v2zm0-4H9V5h2v2zm4 8h-2v-2h2v2zm0-4h-2V9h2v2zm4 4h-2v-2h2v2zm0-4h-2V9h2v2z"/></svg></div>
+      <h3 class="type-title">Multi-Family Houses</h3>
+      <p class="type-abbr">MFH — Mehrfamilienhaus</p>
+      <p class="type-desc">Residential buildings with three or more separate dwelling units across multiple floors. Typical in German suburban and urban residential areas built from post-war periods onward.</p>
+      <div class="type-cta">Select &amp; continue <span class="type-cta-arrow">→</span></div>
+    </a>
+
+    <a href="region-select.html" class="type-card">
+      <div class="card-tooltip" role="tooltip">
+        <img src="images/AB.png" alt="Apartment Block" class="card-tooltip-img">
+        <div class="card-tooltip-arrow"></div>
+      </div>
+      <div class="type-icon"><svg viewBox="0 0 24 24"><path d="M6 19h3v-5h6v5h3v-9l-6-4.5L6 10v9zm-2 2V9l8-6 8 6v12H13v-5h-2v5H4z"/></svg></div>
+      <h3 class="type-title">Apartment Blocks</h3>
+      <p class="type-abbr">AB — Wohnblock / Geschosswohnungsbau</p>
+      <p class="type-desc">Large multi-storey residential buildings with numerous apartments. Predominantly found in urban centres and as post-war mass housing developments across all German regions.</p>
+      <div class="type-cta">Select &amp; continue <span class="type-cta-arrow">→</span></div>
+    </a>
+
+  </div>
+
+  <div class="back-section">
+    <p class="back-lbl">Go back</p>
+    <div class="back-grid">
+      <a href="archetypes.html" class="back-card"><span class="back-icon">🏛️</span><div class="back-text"><h4>All Archetypes</h4><p>Return to Stage overview</p></div></a>
+      <a href="category-select.html" class="back-card"><span class="back-icon">🏠</span><div class="back-text"><h4>Change Category</h4><p>Residential / Non-Residential</p></div></a>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left"><h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4><p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p></div>
+    <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a></div>
+      <div class="footer-logos"><span class="inst-badge badge-e3d">E3D · Lehrst.</span><span class="inst-badge badge-rwth">RWTH AACHEN</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span><a href="#">Privacy Policy</a></div>
+</footer>
+</body>
+</html>

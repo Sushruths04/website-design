@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>District Archetypes — Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --surface:#ffffff;
+      --surface-alt:#f9fafb;
+      --green:#2e7d32;
+      --green-2:#4caf50;
+      --green-soft:#e8f5e9;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --r:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Outfit",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:44px 18px 60px}
+    header{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:26px}
+    h1{margin:0;font-size:36px;letter-spacing:-.6px}
+    .sub{color:var(--muted);font-size:14px}
+    .sub a{color:var(--text);font-style:italic;text-decoration:underline;text-underline-offset:3px}
+    .bar{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:14px;
+      align-items:center;
+      margin:24px 0 20px;
+    }
+    .search{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:12px 16px;
+      display:flex;align-items:center;gap:10px;
+      box-shadow:0 1px 0 rgba(0,0,0,.02);
+    }
+    .search-wrap{position:relative}
+    .search input{
+      border:none;outline:none;background:transparent;
+      width:100%;
+      font-size:14px;
+      font-family:inherit;
+    }
+    .search .hint{color:var(--muted);font-size:13px;white-space:nowrap}
+    .suggest{
+      position:absolute;
+      left:0; right:0;
+      top:calc(100% + 8px);
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:14px;
+      box-shadow:0 20px 40px rgba(0,0,0,.12);
+      overflow:hidden;
+      display:none;
+      z-index:50;
+    }
+    .suggest.open{display:block}
+    .suggest-item{
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      cursor:pointer;
+      border-bottom:1px solid #f0f2f4;
+    }
+    .suggest-item:last-child{border-bottom:none}
+    .suggest-item:hover{background:var(--surface-alt)}
+    .suggest-name{font-weight:650}
+    .suggest-meta{color:var(--muted);font-size:12.5px;white-space:nowrap}
+    .regions{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:8px;
+      display:flex;gap:8px;align-items:center;
+      box-shadow:0 1px 0 rgba(0,0,0,.02);
+    }
+    .region-btn{
+      border:1px solid transparent;
+      background:var(--surface-alt);
+      color:var(--text);
+      font-family:inherit;
+      font-weight:600;
+      font-size:13px;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:transform .08s, background .12s, border-color .12s;
+      display:flex;align-items:center;gap:10px;
+      min-width:104px;
+      justify-content:center;
+    }
+    .region-btn:hover{transform:translateY(-1px);border-color:#cfe6d1}
+    .region-btn[aria-pressed="true"]{
+      background:linear-gradient(135deg,var(--green-2),var(--green));
+      color:white;
+      border-color:rgba(0,0,0,.08);
+      box-shadow:0 10px 20px rgba(46,125,50,.16);
+    }
+    .region-btn img{
+      width:20px;height:20px;border-radius:4px;object-fit:cover;display:block;
+      filter:saturate(1.2);
+    }
+
+    .panel{
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      background:var(--surface);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .warn{
+      margin:14px 0 0;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(245,158,11,.35);
+      background:#fffbeb;
+      color:#7c2d12;
+      font-size:13px;
+      display:none;
+    }
+    .panel-hd{
+      padding:14px 16px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(to bottom,#fff,var(--surface-alt));
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .panel-title{font-weight:700}
+    .meta{color:var(--muted);font-size:13px}
+
+    .list{max-height:540px;overflow:auto}
+    .row{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:12px 16px;
+      border-bottom:1px solid var(--border);
+    }
+    .row:last-child{border-bottom:none}
+    .name{font-weight:650}
+    .badge{
+      display:inline-flex;align-items:center;
+      padding:4px 10px;
+      border-radius:999px;
+      background:var(--green-soft);
+      color:var(--green);
+      font-weight:700;
+      font-size:12px;
+      margin-left:10px;
+      border:1px solid rgba(46,125,50,.14);
+    }
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:white;
+      color:var(--text);
+      font-family:inherit;
+      font-weight:700;
+      font-size:13px;
+      padding:9px 12px;
+      cursor:pointer;
+      transition:transform .08s, box-shadow .12s, border-color .12s;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:#cfe6d1;box-shadow:0 10px 18px rgba(0,0,0,.08)}
+    .btn.primary{
+      background:linear-gradient(135deg,var(--green-2),var(--green));
+      color:white;
+      border-color:rgba(0,0,0,.08);
+    }
+    .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+    .empty{
+      padding:40px 16px;
+      text-align:center;
+      color:var(--muted);
+    }
+    .foot{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:12.5px;
+      text-align:center;
+    }
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px}
+
+    @media (max-width: 820px){
+      .bar{grid-template-columns:1fr}
+      .regions{justify-content:space-between}
+      .region-btn{flex:1;min-width:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>District Archetypes</h1>
+      <div class="sub">
+        You can also <a id="fullDatasetLink" href="../vw_district_archetype_kpis.csv" download>download the full dataset.</a>
+      </div>
+    </header>
+
+    <div class="bar">
+      <div class="search-wrap">
+        <div class="search">
+          <input id="q" type="text" placeholder="Search district/municipality name…" autocomplete="off" />
+          <div class="hint" id="hint">Type to filter</div>
+        </div>
+        <div class="suggest" id="suggest" role="listbox" aria-label="Suggestions"></div>
+      </div>
+
+      <div class="regions" role="group" aria-label="Region">
+        <button class="region-btn" data-region="north" aria-pressed="false" type="button">
+          <img alt="North region map" src="../geographical_north.png" onerror="this.outerHTML=window.__regionFallbackIcon?.('north') || '';" />
+          North
+        </button>
+        <button class="region-btn" data-region="south" aria-pressed="false" type="button">
+          <img alt="South region map" src="../geographical_south.png" onerror="this.outerHTML=window.__regionFallbackIcon?.('south') || '';" />
+          South
+        </button>
+        <button class="region-btn" data-region="east" aria-pressed="false" type="button">
+          <img alt="East region map" src="../geographical_east.png" onerror="this.outerHTML=window.__regionFallbackIcon?.('east') || '';" />
+          East
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title" id="panelTitle">All districts</div>
+        <div class="meta" id="meta">Loading…</div>
+      </div>
+      <div class="warn" id="warn"></div>
+      <div class="list" id="list"></div>
+      <div class="empty" id="empty" style="display:none;">
+        No districts match your filter.
+      </div>
+    </div>
+
+    <div class="foot">
+      Prototype notes: this page currently reads from <code>districtlcatool_municipalities.csv</code> (as a stand‑in for your Excel one‑sheet file).
+      “Download PDF” is a placeholder until we implement the WordPress plugin endpoint.
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script>
+    window.__regionFallbackIcon = function (region) {
+      const color = region === "east" ? "#0ea5e9" : (region === "south" ? "#f59e0b" : "#22c55e");
+      const label = region ? region[0].toUpperCase() : "?";
+      return `
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"
+             style="display:block;border-radius:4px;flex:0 0 auto">
+          <rect x="0" y="0" width="20" height="20" rx="4" fill="${color}" opacity="0.18"></rect>
+          <rect x="0.75" y="0.75" width="18.5" height="18.5" rx="3.25" fill="none" stroke="${color}" opacity="0.55"></rect>
+          <text x="10" y="13" text-anchor="middle" font-family="Outfit, system-ui, sans-serif"
+                font-size="11" font-weight="800" fill="${color}">${label}</text>
+        </svg>
+      `.trim();
+    };
+
+    // CSV stand-in for the Excel one-sheet dataset.
+    // Using the municipality dataset so search suggestions match real names (e.g., "Aachen").
+    // Columns used: municipality_name, region_name.
+    const LABEL = { north: "North", south: "South", east: "East" };
+
+    const state = {
+      all: [],
+      region: null,
+      q: "",
+      selectedName: null,
+      suggest: [],
+    };
+
+    const els = {
+      q: document.getElementById("q"),
+      hint: document.getElementById("hint"),
+      suggest: document.getElementById("suggest"),
+      warn: document.getElementById("warn"),
+      list: document.getElementById("list"),
+      empty: document.getElementById("empty"),
+      meta: document.getElementById("meta"),
+      panelTitle: document.getElementById("panelTitle"),
+      regionBtns: Array.from(document.querySelectorAll(".region-btn")),
+    };
+
+    function normalizeName(s) {
+      return (s || "").toString().trim();
+    }
+
+    function toCsvSingleRow(obj) {
+      const keys = Object.keys(obj);
+      const esc = (v) => {
+        const s = (v ?? "").toString();
+        if (/[",\n]/.test(s)) return `"${s.replaceAll('"', '""')}"`;
+        return s;
+      };
+      return keys.map(esc).join(",") + "\n" + keys.map(k => esc(obj[k])).join(",");
+    }
+
+    function downloadText(filename, text) {
+      const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function currentTitle() {
+      if (state.selectedName) return `Selected district`;
+      if (state.q) return `Search results`;
+      if (state.region) return `${LABEL[state.region]} districts`;
+      return "All districts";
+    }
+
+    function filterRows() {
+      const q = state.q.trim().toLowerCase();
+      return state.all.filter(r => {
+        if (state.region && r.region !== state.region) return false;
+        if (state.selectedName && r.name !== state.selectedName) return false;
+        if (!q) return true;
+        return r.name.toLowerCase().includes(q);
+      });
+    }
+
+    function setRegion(next) {
+      state.region = next;
+      els.regionBtns.forEach(btn => {
+        const on = btn.dataset.region === next;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    }
+
+    function render() {
+      const rows = filterRows();
+      els.panelTitle.textContent = currentTitle();
+      els.meta.textContent = `${rows.length} districts`;
+
+      els.list.innerHTML = "";
+      els.empty.style.display = rows.length ? "none" : "block";
+
+      for (const r of rows) {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const left = document.createElement("div");
+        left.style.minWidth = "0";
+        left.innerHTML = `<span class="name">${r.name}</span><span class="badge">${LABEL[r.region] ?? r.region}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const btnPdf = document.createElement("button");
+        btnPdf.className = "btn";
+        btnPdf.textContent = "Download PDF";
+        btnPdf.disabled = true;
+        btnPdf.title = "PDF generation will be added in the WordPress plugin step.";
+
+        const btnXls = document.createElement("button");
+        btnXls.className = "btn primary";
+        btnXls.textContent = "Download Excel (row)";
+        btnXls.title = "Prototype: downloads a one-row CSV. Plugin step will generate a one-row .xlsx.";
+        btnXls.addEventListener("click", () => {
+          const csv = toCsvSingleRow({
+            region: r.region,
+            municipality_name: r.name,
+          });
+          const safe = r.name.replaceAll(/[^a-z0-9]+/gi, "_").replaceAll(/^_+|_+$/g, "");
+          downloadText(`district_${safe || "row"}.csv`, csv);
+        });
+
+        actions.appendChild(btnPdf);
+        actions.appendChild(btnXls);
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        els.list.appendChild(row);
+      }
+    }
+
+    async function loadData() {
+      const url = "../districtlcatool_municipalities.csv";
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
+      const text = await res.text();
+
+      const parsed = Papa.parse(text, { header: true, skipEmptyLines: true });
+      const raw = Array.isArray(parsed.data) ? parsed.data : [];
+
+      const seen = new Set();
+      const out = [];
+      for (const row of raw) {
+        const name = normalizeName(row.municipality_name);
+        const region = normalizeName(row.region_name || row.region).toLowerCase();
+        if (!name) continue;
+        if (!LABEL[region]) continue;
+        const key = `${name}::${region}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ name, region });
+      }
+
+      state.all = out.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    function computeSuggestions() {
+      const q = state.q.trim().toLowerCase();
+      if (!q) return [];
+      const inRegion = state.region ? (r) => r.region === state.region : () => true;
+      const matches = state.all
+        .filter(r => inRegion(r) && r.name.toLowerCase().includes(q))
+        .slice(0, 8);
+      return matches;
+    }
+
+    function closeSuggest() {
+      els.suggest.classList.remove("open");
+      els.suggest.innerHTML = "";
+    }
+
+    function openSuggest(items) {
+      if (!items.length) return closeSuggest();
+      els.suggest.innerHTML = "";
+      for (const it of items) {
+        const div = document.createElement("div");
+        div.className = "suggest-item";
+        div.setAttribute("role", "option");
+        div.innerHTML = `<div class="suggest-name">${it.name}</div><div class="suggest-meta">${LABEL[it.region]}</div>`;
+        div.addEventListener("mousedown", (e) => {
+          // mousedown so it fires before input blur
+          e.preventDefault();
+          state.selectedName = it.name;
+          state.q = it.name;
+          els.q.value = it.name;
+          closeSuggest();
+          render();
+        });
+        els.suggest.appendChild(div);
+      }
+      els.suggest.classList.add("open");
+    }
+
+    function wireUi() {
+      els.q.addEventListener("input", (e) => {
+        state.q = e.target.value || "";
+        state.selectedName = null;
+        els.hint.textContent = state.q ? "Searching…" : "Type to filter";
+        openSuggest(computeSuggestions());
+        render();
+      });
+
+      els.q.addEventListener("focus", () => {
+        openSuggest(computeSuggestions());
+      });
+
+      els.q.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeSuggest();
+          return;
+        }
+        if (e.key === "Enter") {
+          const items = computeSuggestions();
+          if (items.length) {
+            state.selectedName = items[0].name;
+            state.q = items[0].name;
+            els.q.value = items[0].name;
+            closeSuggest();
+          }
+          render();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!els.suggest.contains(e.target) && e.target !== els.q) closeSuggest();
+      });
+
+      els.regionBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.region;
+          const toggled = state.region === next ? null : next;
+          state.selectedName = null;
+          setRegion(toggled);
+          openSuggest(computeSuggestions());
+        });
+      });
+    }
+
+    (async function init(){
+      wireUi();
+      try {
+        await loadData();
+        els.hint.textContent = "Type to filter";
+        render();
+      } catch (e) {
+        console.error(e);
+        // Root cause: when opening this file directly (file://), browsers often block fetch() of local CSVs.
+        // Provide a clear warning and a small fallback dataset so suggestions still demonstrate the UX.
+        els.meta.textContent = "Dataset not loaded";
+        els.warn.style.display = "block";
+        if (location.protocol === "file:") {
+          els.warn.innerHTML =
+            `This prototype is opened as <code>file://</code>, so the browser blocked loading <code>districtlcatool_municipalities.csv</code>.<br>` +
+            `Open it via a local server instead (example: from the repo root run <code>python -m http.server</code>, then open <code>http://localhost:8000/website_design/district-archetypes.html</code>).`;
+        } else {
+          els.warn.textContent = "Could not load the dataset file. Check that districtlcatool_municipalities.csv is reachable from this HTML file.";
+        }
+
+        state.all = [
+          { name: "Aachen, Stadt", region: "north" },
+          { name: "Aachen-Land", region: "north" },
+          { name: "Flensburg, Stadt", region: "north" },
+          { name: "Kiel, Landeshauptstadt", region: "north" },
+          { name: "Lübeck, Hansestadt", region: "north" },
+          { name: "München, Stadt", region: "south" },
+          { name: "Stuttgart, Stadt", region: "south" },
+          { name: "Dresden, Stadt", region: "east" },
+          { name: "Leipzig, Stadt", region: "east" },
+        ];
+
+        els.hint.textContent = "Type to filter";
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>

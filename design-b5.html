@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B5 Prism — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #2e7d32; --green-dark: #1b5e20; --green-mid: #4a7c59;
+  --green-bright: #54c840;
+  --green-soft: #f0f5ec; --green-line: #b8d4b4;
+  --header-bg: #d8e6c0; --header-border: rgba(60,100,30,.14);
+  --nav-pill: #3a5626;
+  --text: #1c1a16; --text-sub: #5a5347; --text-muted: #8a7f72;
+  --border: #e0d8c8; --border-mid: #ccc4b4;
+  --card-radius: 16px; --pill-radius: 100px;
+  --shadow-sm: 0 2px 8px rgba(60,50,30,.07), 0 8px 24px rgba(60,50,30,.06);
+  --shadow-md: 0 10px 40px rgba(60,50,30,.12), 0 28px 72px rgba(60,50,30,.08);
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATED GRADIENT BACKGROUND — from B1
+══════════════════════════════════════════════ */
+@keyframes gradShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+html {
+  min-height: 100%;
+  background: linear-gradient(
+    -45deg,
+    #b8dda0, #faf8f4, #d0eebc,
+    #fdf5e8, #a8d48c, #faf8f4
+  );
+  background-size: 400% 400%;
+  animation: gradShift 14s ease infinite;
+}
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text); font-size: 15px; line-height: 1.6;
+  min-height: 100vh; background: transparent; overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   HEADER — identical to B1
+══════════════════════════════════════════════ */
+.site-header {
+  background: rgba(216,230,192,.92);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--header-border);
+  position: sticky; top: 0; z-index: 200;
+}
+.header-inner { max-width:1200px; margin:0 auto; padding:0 32px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:56px; height:44px; border-radius:8px; overflow:hidden; flex-shrink:0; }
+.logo-thumb img { width:100%; height:100%; object-fit:cover; object-position:left center; display:block; }
+.logo-name { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--text); }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-size:13px; font-weight:500; padding:7px 20px; border-radius:var(--pill-radius); text-decoration:none; transition:background .15s; }
+.nav-pill:hover { background:var(--green-dark); }
+.lang-btn { display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.85); border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:6px 14px; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; color:var(--text); }
+
+/* ══════════════════════════════════════════════
+   HERO WRAPPER — contains lamp (absolute) + hero text
+   Lamp is superimposed at top; hero text overlays it
+══════════════════════════════════════════════ */
+.hero-wrapper {
+  position: relative;
+}
+
+/* ══════════════════════════════════════════════
+   LAMP ZONE — overlaid on green gradient.
+   Only a thin ~70px dark ceiling at the very top
+   (fades instantly to transparent) gives the lamp
+   line contrast. No big dark section below.
+══════════════════════════════════════════════ */
+.lamp-zone {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 300px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Thin ceiling shadow — only top 70px, fades to fully transparent */
+.lamp-ceil {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 70px;
+  background: linear-gradient(to bottom,
+    rgba(2, 14, 3, 0.82) 0%,
+    rgba(2, 14, 3, 0.40) 40%,
+    transparent 100%);
+}
+
+/* Left beam */
+.beam-l {
+  position: absolute;
+  top: 0; right: 50%;
+  width: 480px; height: 260px;
+  background: conic-gradient(
+    from 70deg at 100% 0%,
+    rgba(72,200,55,.60),
+    transparent 40%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(to left, black 25%, transparent 80%),
+                      linear-gradient(to top, transparent 0%, black 55%);
+  -webkit-mask-composite: destination-in;
+  mask-image: linear-gradient(to left, black 25%, transparent 80%),
+              linear-gradient(to top, transparent 0%, black 55%);
+  mask-composite: intersect;
+  animation: beamOpen .9s .32s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Right beam */
+.beam-r {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 480px; height: 260px;
+  background: conic-gradient(
+    from 290deg at 0% 0%,
+    transparent,
+    transparent 60%,
+    rgba(72,200,55,.60)
+  );
+  -webkit-mask-image: linear-gradient(to right, black 25%, transparent 80%),
+                      linear-gradient(to top, transparent 0%, black 55%);
+  -webkit-mask-composite: destination-in;
+  mask-image: linear-gradient(to right, black 25%, transparent 80%),
+              linear-gradient(to top, transparent 0%, black 55%);
+  mask-composite: intersect;
+  animation: beamOpen .9s .32s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes beamOpen {
+  from { width: 240px; opacity: 0.4; }
+  to   { width: 480px; opacity: 1; }
+}
+
+/* Wide bloom at apex */
+.lamp-bloom {
+  position: absolute;
+  top: -28px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 80px;
+  background: rgba(72,210,50,.44);
+  border-radius: 0 0 55% 55%;
+  filter: blur(34px);
+  animation: bloomOpen .9s .32s ease-in-out both;
+}
+@keyframes bloomOpen {
+  from { width: 64px; opacity: 0.3; }
+  to   { width: 400px; opacity: 1; }
+}
+
+/* Intense core */
+.lamp-core {
+  position: absolute;
+  top: -12px; left: 50%; transform: translateX(-50%);
+  width: 96px; height: 36px;
+  background: rgba(160,255,110,.78);
+  border-radius: 50%;
+  filter: blur(12px);
+  animation: coreOpen .9s .32s ease-in-out both;
+}
+@keyframes coreOpen {
+  from { width: 24px; opacity: 0.3; }
+  to   { width: 96px; opacity: 1; }
+}
+
+/* Bright lamp line */
+.lamp-line {
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110,240,80,.88) 18%,
+    rgba(180,255,120,1.0) 50%,
+    rgba(110,240,80,.88) 82%,
+    transparent
+  );
+  box-shadow:
+    0 0 16px 5px rgba(100,230,75,.80),
+    0 0 52px 18px rgba(80,200,55,.40),
+    0 0 110px 44px rgba(60,165,40,.18);
+  animation: lineOpen .9s .32s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes lineOpen {
+  from { width: 0px; opacity: 0.2; }
+  to   { width: 480px; opacity: 1; }
+}
+
+/* Wide halo behind the line */
+.lamp-halo {
+  position: absolute;
+  top: -22px; left: 50%; transform: translateX(-50%);
+  width: 560px; height: 120px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(60,180,45,.22) 0%, transparent 75%);
+}
+
+/* ══════════════════════════════════════════════
+   HERO SECTION — overlays the lamp zone
+   padding-top places eyebrow badge just below
+   the lamp glow (at ~155px from top)
+══════════════════════════════════════════════ */
+.hero {
+  max-width: 900px; margin: 0 auto;
+  padding: 72px 32px 0;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  font-family:'DM Mono',monospace; font-size:11px; font-weight:500; letter-spacing:2px;
+  text-transform:uppercase; color:var(--green-mid);
+  background:rgba(240,245,236,.9); border:1px solid var(--green-line);
+  display:inline-block; padding:4px 14px; border-radius:var(--pill-radius); margin-bottom:24px;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif; font-size:58px; font-weight:300;
+  line-height:1.1; letter-spacing:-1px; margin-bottom:18px; color:var(--text);
+}
+.hero h1 em { font-style:italic; color:var(--green); }
+.hero p { font-size:16px; color:var(--text-sub); line-height:1.75; max-width:560px; margin:0 auto 56px; }
+
+/* ══════════════════════════════════════════════
+   MOVING DOT CARDS — adapted from DotCard component
+══════════════════════════════════════════════ */
+.content { max-width:900px; margin:0 auto 80px; padding:0 32px; }
+.stage-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+
+/* Card base — same glass/white look as B1 with extras */
+.stage-card {
+  background: rgba(255,255,255,.84);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,.95);
+  border-radius: var(--card-radius);
+  padding: 40px 36px 32px;
+  text-decoration:none; color:inherit; display:flex; flex-direction:column;
+  box-shadow: var(--shadow-sm);
+  position:relative; overflow:hidden;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .2s;
+}
+.stage-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(184,212,160,.7);
+}
+
+/* Top green bar on hover (from B1) */
+.stage-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--green), #7ab840);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.stage-card:hover::before { transform:scaleX(1); }
+
+/* ── Moving dot — orbits the card perimeter ── */
+.card-dot {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  box-shadow:
+    0 0 10px 4px rgba(84,200,64,.68),
+    0 0 30px 10px rgba(84,200,64,.28);
+  animation: moveDot 7s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* keyframes: counter-clockwise around card (top-right → top-left → bottom-left → bottom-right) */
+@keyframes moveDot {
+  0%, 100% { top: 14px;  right: 14px; }
+  25%       { top: 14px;  right: calc(100% - 26px); }
+  50%       { top: calc(100% - 26px); right: calc(100% - 26px); }
+  75%       { top: calc(100% - 26px); right: 14px; }
+}
+
+/* ── Corner bracket decorations ── */
+.cc {
+  position: absolute;
+  width: 18px; height: 18px;
+  border: 2px solid var(--green-line);
+  pointer-events: none;
+  transition: border-color .2s;
+}
+.stage-card:hover .cc { border-color: rgba(72,160,55,.50); }
+.cc.tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.cc.tr { top: 12px; right: 12px; border-left: none;  border-bottom: none; }
+.cc.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+.cc.br { bottom: 12px; right: 12px; border-left: none;  border-top: none; }
+
+/* ── Counter display ── */
+.card-stat {
+  display: flex; align-items: baseline; gap: 6px;
+  margin-bottom: 14px;
+}
+.card-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px; font-weight: 700;
+  color: var(--green); line-height: 1;
+}
+.card-count-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Card inner layout ── */
+.stage-num { font-family:'DM Mono',monospace; font-size:11px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:18px; position:relative; z-index:1; }
+.stage-icon {
+  width:58px; height:58px; border-radius:14px;
+  background:var(--green-soft); border:1.5px solid var(--green-line);
+  display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+  transition:background .2s, border-color .2s, box-shadow .2s; position:relative; z-index:1;
+}
+.stage-icon svg { width:26px; height:26px; fill:var(--green); transition:fill .2s; }
+.stage-card:hover .stage-icon { background:var(--green); border-color:var(--green); box-shadow:0 4px 16px rgba(46,125,50,.28); }
+.stage-card:hover .stage-icon svg { fill:#fff; }
+.stage-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; letter-spacing:-.2px; margin-bottom:8px; line-height:1.2; position:relative; z-index:1; }
+.stage-desc { font-size:14px; color:var(--text-sub); line-height:1.7; flex:1; margin-bottom:24px; position:relative; z-index:1; }
+.stage-cta { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--green); position:relative; z-index:1; }
+.cta-arrow { display:inline-block; transition:transform .25s cubic-bezier(.22,1,.36,1); }
+.stage-card:hover .cta-arrow { transform:translateX(6px); }
+
+/* ── Ray: ambient glow inside card ── */
+.card-ray {
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    circle 180px at var(--rx, -200px) var(--ry, -200px),
+    rgba(84,200,64,.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none; z-index: 0;
+  transition: background .05s;
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER — identical to B1
+══════════════════════════════════════════════ */
+.site-footer { background:rgba(216,230,192,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--header-border); padding:32px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; margin-bottom:5px; }
+.footer-left p { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:10px; }
+.inst-badge { background:rgba(255,255,255,.85); border:1.5px solid var(--border-mid); border-radius:7px; padding:5px 12px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; } .badge-e3d { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:16px; border-top:1px solid rgba(100,130,60,.12); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+/* ── Entrance animations ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+.hero-eyebrow { animation:fadeUp .45s .65s ease both; }
+.hero h1      { animation:fadeUp .5s  .75s ease both; }
+.hero p       { animation:fadeUp .5s  .85s ease both; }
+.stage-card:nth-child(1) { animation:fadeUp .45s .95s ease both; }
+.stage-card:nth-child(2) { animation:fadeUp .45s 1.08s ease both; }
+
+.design-badge { position:fixed; bottom:24px; right:24px; z-index:9999; background:var(--nav-pill); color:#fff; font-size:11.5px; font-weight:700; font-family:'DM Mono',monospace; letter-spacing:1px; padding:8px 16px; border-radius:var(--pill-radius); box-shadow:0 4px 16px rgba(0,0,0,.2); pointer-events:none; }
+
+@media(max-width:680px) {
+  .stage-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:42px; }
+  .header-nav .nav-pill { display:none; }
+  .beam-l, .beam-r { width: 280px; }
+  .lamp-line { animation-name: lineOpenMobile; }
+  @keyframes lineOpenMobile { from { width:0; opacity:.2; } to { width:280px; opacity:1; } }
+}
+</style>
+</head>
+<body>
+
+<div class="design-badge">B5 · Prism</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo"><div class="logo-thumb"><img src="images/hub4lca_banner (1).png" alt="HUB4LCA"></div><span class="logo-name">HUB4LCA</span></a>
+    <nav class="header-nav">
+      <a href="#" class="nav-pill">District LCA Tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════ HERO WRAPPER — lamp superimposed over hero ══════════ -->
+<div class="hero-wrapper">
+
+  <!-- Lamp: thin ceiling shadow + light beams, no full dark section -->
+  <div class="lamp-zone" aria-hidden="true">
+    <div class="lamp-ceil"></div>
+    <div class="beam-l"></div>
+    <div class="beam-r"></div>
+    <div class="lamp-halo"></div>
+    <div class="lamp-bloom"></div>
+    <div class="lamp-core"></div>
+    <div class="lamp-line"></div>
+  </div>
+
+  <!-- Hero text overlays the lamp -->
+  <div class="hero">
+    <div class="hero-eyebrow">Building Archetype Database</div>
+    <h1>Explore Building<br><em>Archetypes</em></h1>
+    <p>Select a simulation stage to access Germany's most comprehensive residential LCA archetype dataset — covering all climate regions, settlement structures, and construction periods.</p>
+  </div>
+
+</div>
+
+<!-- ══════════ STAGE CARDS ══════════ -->
+<div class="content">
+  <div class="stage-grid" id="cards">
+
+    <!-- Card 02 — active, with moving dot and counter -->
+    <a href="category-select.html" class="stage-card">
+      <!-- Animated dot orbiting the card -->
+      <div class="card-dot"></div>
+      <!-- Corner brackets -->
+      <div class="cc tl"></div>
+      <div class="cc tr"></div>
+      <div class="cc bl"></div>
+      <div class="cc br"></div>
+      <!-- Inner glow that follows the dot -->
+      <div class="card-ray" id="ray1"></div>
+
+      <div class="stage-num">Stage 02</div>
+      <div class="stage-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </div>
+
+      <!-- Counter — animates from 0 to 977 when scrolled into view -->
+      <div class="card-stat">
+        <span class="card-count" data-target="977">977</span>
+        <span class="card-count-label">Scorecards</span>
+      </div>
+
+      <h3 class="stage-title">Post-Simulation Archetypes</h3>
+      <p class="stage-desc">Validated life cycle assessment results for Single-Family Houses, Multi-Family Houses and Apartment Blocks across all German climate regions and settlement structures.</p>
+      <div class="stage-cta">Browse Archetypes <span class="cta-arrow">→</span></div>
+    </a>
+
+    <!-- Card 03 — disabled, coming soon -->
+    <div class="stage-card" style="opacity:.52;pointer-events:none;">
+      <div class="card-dot" style="animation-play-state:paused;opacity:.3;"></div>
+      <div class="cc tl"></div>
+      <div class="cc tr"></div>
+      <div class="cc bl"></div>
+      <div class="cc br"></div>
+
+      <div class="stage-num">Stage 03</div>
+      <div class="stage-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+
+      <div class="card-stat">
+        <span class="card-count" style="color:var(--text-muted);font-size:34px;">Q3</span>
+        <span class="card-count-label">2026</span>
+      </div>
+
+      <h3 class="stage-title">District Archetypes</h3>
+      <p class="stage-desc">Aggregated district-level LCA profiles combining multiple building archetypes into neighbourhood-scale environmental impact models for urban planning support.</p>
+      <div class="stage-cta" style="color:var(--text-muted)">Dataset in preparation</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA — Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a></div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════
+   1. CARD COUNTER ANIMATION
+   Adapted from DotCard React component.
+   Counts from 0 to data-target, displaying
+   raw number (< 1000) or Xk (≥ 1000).
+══════════════════════════════════════════════ */
+(function() {
+  function startCounter(el) {
+    var target = parseInt(el.dataset.target, 10);
+    var duration = 1800;
+    var interval = 50;
+    var increment = Math.ceil(target / (duration / interval));
+    var current = 0;
+    el.textContent = '0';
+    var timer = setInterval(function() {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = current < 1000 ? current : Math.floor(current / 1000) + 'k';
+    }, interval);
+  }
+
+  var cardsEl = document.getElementById('cards');
+  var counters = cardsEl ? cardsEl.querySelectorAll('.card-count[data-target]') : [];
+  var ran = false;
+
+  if (!counters.length) return;
+
+  /* Trigger when cards scroll into view */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting && !ran) {
+        ran = true;
+        counters.forEach(startCounter);
+      }
+    }, { threshold: 0.35 }).observe(cardsEl);
+  } else {
+    counters.forEach(startCounter);
+  }
+})();
+
+/* ══════════════════════════════════════════════
+   2. CARD-RAY: inner glow follows the moving dot
+   Reads the dot's live position each frame and
+   updates the CSS custom properties --rx / --ry
+   on the card-ray element so the radial-gradient
+   spotlight moves with it.
+══════════════════════════════════════════════ */
+(function() {
+  var card  = document.querySelector('.stage-card:first-child');
+  var dot   = card  ? card.querySelector('.card-dot') : null;
+  var ray   = document.getElementById('ray1');
+  if (!dot || !ray) return;
+
+  function trackDot() {
+    var cd = card.getBoundingClientRect();
+    var dd = dot.getBoundingClientRect();
+    /* dot centre relative to card */
+    var rx = (dd.left + dd.width  / 2) - cd.left;
+    var ry = (dd.top  + dd.height / 2) - cd.top;
+    ray.style.setProperty('--rx', rx + 'px');
+    ray.style.setProperty('--ry', ry + 'px');
+    requestAnimationFrame(trackDot);
+  }
+  trackDot();
+})();
+</script>
+
+</body>
+</html>

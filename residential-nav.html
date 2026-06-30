@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single-Family Houses · North · Rural — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --header-bg:    #d0e0b4;
+  --header-border: rgba(60,100,30,.18);
+  --nav-pill:     #3a5626;
+  --green:        #2e7d32;
+  --green-dark:   #1b5e20;
+  --green-soft:   #e8f5e9;
+  --green-line:   #a5d6a7;
+  --page-bg:      #ffffff;
+  --surface:      #ffffff;
+  --surface-alt:  #f9fafb;
+  --border:       #e8ede4;
+  --border-mid:   #d0ddc8;
+  --text:         #111827;
+  --text-sub:     #4b5563;
+  --text-muted:   #6b7280;
+  --pill-radius:  100px;
+  --card-radius:  14px;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.05);
+  --shadow-md:    0 4px 16px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06);
+}
+
+body { font-family:'Outfit',sans-serif; background:var(--page-bg); color:var(--text); font-size:15px; line-height:1.6; }
+
+/* ═══ HEADER ═══ */
+.site-header { background:var(--header-bg); border-bottom:1px solid var(--header-border); position:sticky; top:0; z-index:200; }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 32px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; flex-shrink:0; }
+.logo-thumb { width:58px; height:46px; border-radius:7px; overflow:hidden; flex-shrink:0; position:relative; background:linear-gradient(135deg,#6fa840 0%,#4a7e28 45%,#2f5e14 100%); }
+.logo-thumb::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 18px); }
+.logo-name { font-size:20px; font-weight:800; color:var(--text); letter-spacing:-.4px; }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:500; padding:8px 22px; border-radius:var(--pill-radius); text-decoration:none; border:none; cursor:pointer; white-space:nowrap; transition:background .15s,transform .12s; }
+.nav-pill:hover { background:var(--green-dark); transform:translateY(-1px); }
+.lang-btn { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:7px 16px; font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; margin-left:4px; text-decoration:none; color:var(--text); }
+.lang-btn:hover { border-color:var(--green-line); }
+.flag { font-size:15px; }
+.chevron { font-size:9px; color:var(--text-muted); }
+
+/* ═══ BREADCRUMB ═══ */
+.breadcrumb-wrap { background:var(--surface-alt); border-bottom:1px solid var(--border); }
+.breadcrumb { max-width:1200px; margin:0 auto; padding:10px 32px; display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; }
+.breadcrumb a { color:var(--text-muted); text-decoration:none; }
+.breadcrumb a:hover { color:var(--green); text-decoration:underline; }
+.bc-sep { color:#c8d4c0; }
+.bc-now { color:var(--green); font-weight:600; }
+
+/* ═══ PROGRESS TRACKER ═══ */
+.progress-bar { background:var(--surface-alt); border-bottom:1px solid var(--border); padding:14px 32px; }
+.progress-inner { max-width:1200px; margin:0 auto; }
+.progress-label { font-size:10.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:11px; }
+.progress-steps { display:flex; align-items:stretch; }
+.p-step {
+  display:flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:500;
+  padding:7px 16px;
+  background:#fff; border:1.5px solid var(--border);
+  color:var(--text-muted); white-space:nowrap;
+}
+.p-step:first-child { border-radius:8px 0 0 8px; }
+.p-step + .p-step { border-left:none; }
+.p-step:last-child { border-radius:0 8px 8px 0; }
+.p-step.done { background:var(--green); color:#fff; border-color:var(--green); }
+.p-step.active { background:#fff; color:var(--green); border-color:var(--green); font-weight:700; }
+.p-step.pending { color:#bcc9b4; }
+.p-dot { width:18px; height:18px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }
+.p-step.done   .p-dot { background:rgba(255,255,255,.3); color:#fff; }
+.p-step.active .p-dot { background:var(--green); color:#fff; }
+.p-step.pending .p-dot { background:var(--border); color:#bcc9b4; }
+
+/* ═══ PAGE TITLE ═══ */
+.page-title-section { max-width:1200px; margin:0 auto; padding:40px 32px 0; }
+.page-title-section h1 { font-size:28px; font-weight:800; letter-spacing:-.5px; margin-bottom:8px; }
+.page-title-section p { font-size:14px; color:var(--text-sub); max-width:540px; }
+
+/* ═══ INFO NOTICE ═══ */
+.notice-wrap { max-width:1200px; margin:20px auto 0; padding:0 32px; }
+.notice {
+  background:var(--green-soft);
+  border:1.5px solid var(--green-line);
+  border-left:4px solid var(--green);
+  border-radius:10px;
+  padding:12px 18px;
+  font-size:13.5px; color:var(--text-sub);
+  display:flex; gap:10px;
+}
+.notice strong { color:var(--green-dark); font-weight:700; }
+
+/* ═══ CONTENT ═══ */
+.content { max-width:1200px; margin:32px auto 64px; padding:0 32px; }
+.section-label { font-size:11px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:20px; }
+
+/* 2-col nav cards */
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:880px; margin-bottom:40px; }
+/* 3-col smaller cards */
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+/* 4-col back-nav cards */
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+
+.nav-card {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--card-radius);
+  padding:28px 26px;
+  text-decoration:none; color:inherit;
+  display:flex; flex-direction:column;
+  box-shadow:var(--shadow-sm);
+  transition:transform .22s,box-shadow .22s,border-color .18s;
+  position:relative; overflow:hidden;
+}
+.nav-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--green);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .22s;
+}
+.nav-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--green-line); }
+.nav-card:hover::before { transform:scaleX(1); }
+
+.nc-emoji { font-size:28px; margin-bottom:14px; }
+.nc-title { font-size:18px; font-weight:700; color:var(--green); margin-bottom:8px; letter-spacing:-.2px; }
+.nc-desc  { font-size:13.5px; color:var(--text-sub); line-height:1.6; margin-bottom:16px; flex:1; }
+.nc-def {
+  background:var(--surface-alt); border:1.5px solid var(--border);
+  border-radius:8px; padding:10px 14px;
+  font-size:12.5px; color:var(--text-sub); line-height:1.55;
+  margin-bottom:20px;
+}
+.nc-def strong { color:var(--text); font-weight:600; }
+.nc-cta { display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--green); margin-top:auto; }
+.nc-cta-arrow { transition:transform .2s; }
+.nav-card:hover .nc-cta-arrow { transform:translateX(4px); }
+
+/* Small back-cards */
+.nav-card.sm { padding:20px 22px; }
+.nav-card.sm .nc-emoji { font-size:20px; margin-bottom:10px; }
+.nav-card.sm .nc-title { font-size:15px; margin-bottom:5px; }
+.nav-card.sm .nc-desc  { font-size:12.5px; margin-bottom:12px; }
+.nav-card.sm .nc-cta   { font-size:12px; }
+
+.divider { border:none; border-top:1.5px solid var(--border); margin:32px 0; }
+
+/* ═══ FOOTER ═══ */
+.site-footer { background:var(--header-bg); border-top:1px solid var(--header-border); padding:32px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-size:15px; font-weight:700; margin-bottom:5px; }
+.footer-left p  { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:12px; margin-top:4px; }
+.inst-badge { background:#fff; border:1.5px solid var(--border-mid); border-radius:7px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; }
+.badge-e3d  { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:18px; border-top:1px solid var(--header-border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@media(max-width:900px) {
+  .grid-4 { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:768px) {
+  .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; max-width:100%; }
+  .header-nav .nav-pill { display:none; }
+  .footer-inner { flex-direction:column; }
+  .footer-right { align-items:flex-start; }
+  .progress-steps { flex-wrap:wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="archetypes.html" class="logo">
+      <div class="logo-thumb"></div>
+      <span class="logo-name">HUB4LCA</span>
+    </a>
+    <nav class="header-nav">
+      <a href="scorecard-endpoint.html" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="nav-pill">Privacy Policy</a>
+      <a href="#" class="lang-btn">
+        <span class="flag">🇬🇧</span> English <span class="chevron">▾</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ BREADCRUMB ═══ -->
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb">
+    <a href="archetypes.html">Home</a>
+    <span class="bc-sep">›</span>
+    <a href="archetypes.html">Building Archetypes</a>
+    <span class="bc-sep">›</span>
+    <a href="archetypes.html">Residential</a>
+    <span class="bc-sep">›</span>
+    <a href="building-type.html">Single-Family Houses</a>
+    <span class="bc-sep">›</span>
+    <a href="region-select.html">North</a>
+    <span class="bc-sep">›</span>
+    <a href="municipality-size.html">Rural</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-now">Growth Type</span>
+  </nav>
+</div>
+
+<!-- ═══ PROGRESS ═══ -->
+<div class="progress-bar">
+  <div class="progress-inner">
+    <p class="progress-label">Your selection path</p>
+    <div class="progress-steps">
+      <div class="p-step done"><span class="p-dot">✓</span> Residential</div>
+      <div class="p-step done"><span class="p-dot">✓</span> Single-Family Houses</div>
+      <div class="p-step done"><span class="p-dot">✓</span> North</div>
+      <div class="p-step done"><span class="p-dot">✓</span> Rural</div>
+      <div class="p-step active"><span class="p-dot">5</span> Municipality Growth</div>
+      <div class="p-step pending"><span class="p-dot">6</span> Scorecards</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE TITLE ═══ -->
+<div class="page-title-section">
+  <h1>Single-Family Houses — North — Rural</h1>
+  <p>Select the municipality growth type to access the matching set of building archetypes and scorecards.</p>
+</div>
+
+<!-- ═══ NOTICE ═══ -->
+<div class="notice-wrap">
+  <div class="notice">
+    ℹ️&nbsp; You are browsing archetypes for <strong>rural single-family houses in North Germany</strong>.
+    Choose the growth type below, or use the navigation shortcuts to go back.
+  </div>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="content">
+
+  <p class="section-label">Step 5 of 6 — Select municipality growth type</p>
+
+  <div class="grid-2">
+
+    <a href="scorecard-endpoint.html" class="nav-card">
+      <div class="nc-emoji">📈</div>
+      <h3 class="nc-title">Growing Municipality</h3>
+      <p class="nc-desc">Archetypes reflecting demand-driven construction patterns in population-growth areas.</p>
+      <div class="nc-def">
+        <strong>Definition:</strong> Municipalities with net population increases over the past years.
+      </div>
+      <div class="nc-cta">
+        Browse scorecards
+        <span class="nc-cta-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="scorecard-endpoint.html" class="nav-card">
+      <div class="nc-emoji">📉</div>
+      <h3 class="nc-title">Stagnant Municipality</h3>
+      <p class="nc-desc">Archetypes representing the typical existing building stock in stable-population areas.</p>
+      <div class="nc-def">
+        <strong>Definition:</strong> Municipalities without net population increases over the past years.
+      </div>
+      <div class="nc-cta">
+        Browse scorecards
+        <span class="nc-cta-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <hr class="divider">
+  <p class="section-label">Go back to a different level</p>
+
+  <div class="grid-4">
+    <a href="archetypes.html" class="nav-card sm">
+      <div class="nc-emoji">🏛️</div>
+      <h3 class="nc-title">All Archetypes</h3>
+      <p class="nc-desc">Return to Stage 1 / 2 / 3 overview.</p>
+      <div class="nc-cta">Back to start <span class="nc-cta-arrow">→</span></div>
+    </a>
+    <a href="building-type.html" class="nav-card sm">
+      <div class="nc-emoji">🏘️</div>
+      <h3 class="nc-title">Change Building Type</h3>
+      <p class="nc-desc">Switch to Multi-Family Houses or Row Houses.</p>
+      <div class="nc-cta">SFH / MFH / Row <span class="nc-cta-arrow">→</span></div>
+    </a>
+    <a href="region-select.html" class="nav-card sm">
+      <div class="nc-emoji">🧭</div>
+      <h3 class="nc-title">Change Region</h3>
+      <p class="nc-desc">Switch between North, South, East and West Germany.</p>
+      <div class="nc-cta">North / South / East <span class="nc-cta-arrow">→</span></div>
+    </a>
+    <a href="municipality-size.html" class="nav-card sm">
+      <div class="nc-emoji">🏙️</div>
+      <h3 class="nc-title">Change Municipality Size</h3>
+      <p class="nc-desc">Switch between Rural, Town and Metropolitan areas.</p>
+      <div class="nc-cta">Rural / Town / Metro <span class="nc-cta-arrow">→</span></div>
+    </a>
+  </div>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact">
+        <a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> |
+        <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>

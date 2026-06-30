@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 · Contour Highlight — HUB4LCA Effects Lab</title>
+  <meta name="description" content="Effect 7: Contour Highlight — an organic noise-driven blob follows the cursor, revealing the image through feathered contour edges rather than a hard circle.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --green:#2e7d32;--green-dark:#1b5e20;--green-mid:#4a7c59;
+      --green-soft:#f0f5ec;--green-line:#b8d4b4;
+      --header-border:rgba(60,100,30,.14);--nav-pill:#3a5626;
+      --text:#1c1a16;--text-sub:#5a5347;--text-muted:#8a7f72;
+      --border:#e0d8c8;--border-mid:#ccc4b4;
+      --card-radius:16px;--pill-radius:100px;
+      --shadow-sm:0 2px 8px rgba(60,50,30,.07),0 8px 24px rgba(60,50,30,.06);
+      --shadow-md:0 10px 40px rgba(60,50,30,.12),0 28px 72px rgba(60,50,30,.08);
+    }
+    @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html{min-height:100%;background:linear-gradient(-45deg,#b8dda0,#faf8f4,#d0eebc,#fdf5e8,#a8d48c,#faf8f4);background-size:400% 400%;animation:gradShift 14s ease infinite}
+    body{font-family:'Outfit',sans-serif;color:var(--text);font-size:15px;line-height:1.6;min-height:100vh;background:transparent}
+    .site-header{background:rgba(216,230,192,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--header-border);position:sticky;top:0;z-index:200}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo-thumb{width:56px;height:44px;border-radius:8px;overflow:hidden;flex-shrink:0}
+    .logo-thumb img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+    .logo-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text)}
+    .header-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+    .nav-pill{background:var(--nav-pill);color:#fff;font-size:13px;font-weight:500;padding:7px 20px;border-radius:var(--pill-radius);text-decoration:none;transition:background .15s}
+    .nav-pill:hover{background:var(--green-dark)}
+    .lang-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border:1.5px solid var(--border-mid);border-radius:var(--pill-radius);padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;color:var(--text)}
+    .hero{max-width:900px;margin:0 auto;padding:80px 32px 0;text-align:center;position:relative;z-index:10}
+    .hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--green-mid);background:rgba(240,245,236,.9);border:1px solid var(--green-line);display:inline-block;padding:4px 14px;border-radius:var(--pill-radius);margin-bottom:24px}
+    .hero h1{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:300;line-height:1.1;letter-spacing:-1px;margin-bottom:18px;color:var(--text)}
+    .hero h1 em{font-style:italic;color:var(--green)}
+    .hero p{font-size:16px;color:var(--text-sub);line-height:1.75;max-width:560px;margin:0 auto 56px}
+    .content{max-width:900px;margin:0 auto 80px;padding:0 32px;position:relative;z-index:10}
+    .stage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+    .stage-card{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.95);border-radius:var(--card-radius);padding:40px 36px 32px;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);position:relative;overflow:visible;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .2s}
+    .stage-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-md);border-color:rgba(184,212,160,.7)}
+    .stage-card>*:not(.card-tooltip):not(.gc-border){position:relative}
+    .glow-card{--gcx:-600px;--gcy:-600px;overflow:visible;background-image:radial-gradient(220px 220px at var(--gcx) var(--gcy),rgba(46,125,50,.07) 0%,transparent 75%)}
+    .gc-border{pointer-events:none;position:absolute;inset:-1.5px;border-radius:calc(var(--card-radius) + 1px);padding:2px;background:radial-gradient(200px 200px at var(--gcx) var(--gcy),rgba(46,125,50,.9) 0%,rgba(122,184,64,.55) 30%,transparent 70%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;opacity:0;transition:opacity .35s ease;z-index:2}
+    .glow-card:hover .gc-border{opacity:1}
+    .card-tooltip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(10px) scale(0.96);width:300px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:300;filter:drop-shadow(0 18px 40px rgba(40,70,30,.22))}
+    .stage-card:hover .card-tooltip{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+    .card-tooltip-inner{background:#fff;border:1.5px solid rgba(210,230,205,.85);border-radius:16px;overflow:hidden}
+    .card-tooltip-img{width:100%;height:auto;display:block}
+    .card-tooltip-arrow{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;background:#fff;border-right:1.5px solid rgba(210,230,205,.85);border-bottom:1.5px solid rgba(210,230,205,.85)}
+    .stage-icon{width:60px;height:60px;border-radius:14px;background:var(--green-soft);border:1.5px solid var(--green-line);display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:background .2s,border-color .2s,box-shadow .2s}
+    .stage-icon svg{width:28px;height:28px;fill:var(--green);transition:fill .2s}
+    .stage-card:hover .stage-icon{background:var(--green);border-color:var(--green);box-shadow:0 4px 16px rgba(46,125,50,.28)}
+    .stage-card:hover .stage-icon svg{fill:#fff}
+    .stage-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:-.2px;margin-bottom:8px;line-height:1.2}
+    .stage-desc{font-size:14px;color:var(--text-sub);line-height:1.7;flex:1;margin-bottom:24px}
+    .stage-cta{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green)}
+    .cta-arrow{display:inline-block;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+    .stage-card:hover .cta-arrow{transform:translateX(6px)}
+    .site-footer{background:rgba(216,230,192,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--header-border);padding:32px;position:relative;z-index:10}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
+    .footer-left h4{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;margin-bottom:5px}
+    .footer-left p{font-size:13px;color:var(--text-sub);line-height:1.75}
+    .footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    .footer-contact{font-size:13px;color:var(--text-sub)}
+    .footer-contact a{color:var(--green);text-decoration:none;font-weight:500}
+    .footer-logos{display:flex;gap:10px}
+    .inst-badge{background:rgba(255,255,255,.85);border:1.5px solid var(--border-mid);border-radius:7px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.4px}
+    .badge-rwth{color:#003366}.badge-e3d{color:var(--green-dark)}
+    .footer-bottom{max-width:1200px;margin:20px auto 0;padding-top:16px;border-top:1px solid rgba(100,130,60,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted)}
+    .footer-bottom a{color:var(--green);text-decoration:none}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    .hero{animation:fadeUp .5s .08s ease both}
+    .stage-card:nth-child(1){animation:fadeUp .45s .25s ease both}
+    .stage-card:nth-child(2){animation:fadeUp .45s .38s ease both}
+    .design-badge{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--nav-pill);color:#fff;font-size:11.5px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:1px;padding:8px 16px;border-radius:var(--pill-radius);box-shadow:0 4px 16px rgba(0,0,0,.2);pointer-events:none}
+    /* FX Nav strip */
+    .fx-nav{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:4px;background:rgba(10,20,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:6px 14px;font-family:'DM Mono',monospace;white-space:nowrap}
+    .fx-nav a{color:rgba(255,255,255,.65);text-decoration:none;font-size:11px;font-weight:500;padding:3px 9px;border-radius:100px;transition:background .15s,color .15s}
+    .fx-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+    .fx-nav .fx-cur{background:rgba(100,200,80,.25);color:rgba(160,240,120,1);font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px}
+    .fx-nav .fx-sep{color:rgba(255,255,255,.15);font-size:9px;padding:0 2px}
+    @media(max-width:680px){.stage-grid{grid-template-columns:1fr}.hero h1{font-size:42px}.header-nav .nav-pill{display:none}.card-tooltip{left:0;transform:translateX(0) translateY(10px) scale(.96)}.stage-card:hover .card-tooltip{transform:translateX(0) translateY(0) scale(1)}.fx-nav{font-size:10px;padding:5px 10px}}
+
+    /* ── Effect 7 · Contour Highlight ──────────────────────────────────
+       Canvas overlay sits at z-index:1, pointer-events:none.
+       JS draws the image through an organic sine-wave blob shape.
+       The blob has feathered edges (radial gradient fill + source-in
+       compositing), so the image fades out at the contour boundary
+       rather than cutting off with a hard circle edge.
+    ─────────────────────────────────────────────────────────────────── */
+    #contour-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      /* CSS transition for the whole canvas fading in/out */
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #contour-canvas.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    The canvas sits below all UI (z-index:1).
+    JS paints the background image through an organic blob at the cursor.
+  -->
+  <canvas id="contour-canvas" aria-hidden="true"></canvas>
+
+  <div class="design-badge">7 · Contour Highlight</div>
+
+  <div id="shared-header"></div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Building Archetype Database</div>
+    <h1>Explore Building<br><em>Archetypes</em></h1>
+    <p>Select a simulation stage to access Germany's most comprehensive residential LCA archetype dataset — covering all climate regions, settlement structures, and construction periods.</p>
+  </div>
+
+  <div class="content">
+    <div class="stage-grid">
+      <a href="../category-select.html" class="stage-card glow-card">
+        <div class="gc-border" aria-hidden="true"></div>
+        <div class="card-tooltip" role="tooltip">
+          <div class="card-tooltip-inner"><img src="../images/hannover.png" alt="Aerial view" class="card-tooltip-img"></div>
+          <div class="card-tooltip-arrow"></div>
+        </div>
+        <div class="stage-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+        <h3 class="stage-title">Post-Simulation Archetypes</h3>
+        <p class="stage-desc">Validated life cycle assessment results for Single-Family Houses, Multi-Family Houses and Apartment Blocks across all German climate regions and settlement structures.</p>
+        <div class="stage-cta">Browse Archetypes <span class="cta-arrow">→</span></div>
+      </a>
+      <a href="../district-archetypes.html" class="stage-card glow-card">
+        <div class="gc-border" aria-hidden="true"></div>
+        <div class="card-tooltip" role="tooltip">
+          <div class="card-tooltip-inner"><img src="../images/hannover.png" alt="District view" class="card-tooltip-img"></div>
+          <div class="card-tooltip-arrow"></div>
+        </div>
+        <div class="stage-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <h3 class="stage-title">District Archetypes</h3>
+        <p class="stage-desc">Aggregated district-level LCA profiles combining multiple building archetypes into neighbourhood-scale environmental impact models for urban planning support.</p>
+        <div class="stage-cta">Explore Districts <span class="cta-arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div id="shared-footer"></div>
+
+  <nav class="fx-nav" aria-label="Effect switcher">
+    <a href="index.html">⌂ All</a>
+    <span class="fx-sep">│</span>
+    <a href="0-original.html">0</a>
+    <a href="1-torch.html">1</a>
+    <a href="2-parallax.html">2</a>
+    <a href="3-glow.html">3</a>
+    <a href="4-always-on.html">4</a>
+    <a href="5-ken-burns.html">5</a>
+    <a href="6-ellipse.html">6</a>
+    <span class="fx-cur">7</span>
+  </nav>
+
+  <!-- Glow-card JS -->
+  <script>
+  (function(){
+    document.querySelectorAll('.glow-card').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        card.style.setProperty('--gcx',(e.clientX-r.left)+'px');
+        card.style.setProperty('--gcy',(e.clientY-r.top)+'px');
+      });
+      card.addEventListener('pointerleave',function(){
+        card.style.setProperty('--gcx','-600px');
+        card.style.setProperty('--gcy','-600px');
+      });
+    });
+  })();
+  </script>
+
+  <!--
+    Effect 7 · Contour Highlight
+    ─────────────────────────────────────────────────────────────────────
+    Technique: Canvas 2D compositing
+      1. Build blob path: a circle deformed by several overlapping sine
+         harmonics — gives it an organic, irregular "contour" silhouette.
+      2. Fill blob with a radial gradient (opaque centre → transparent
+         rim) to feather the edges so there is no hard boundary.
+      3. Switch compositeOperation to "source-in" and draw the full
+         background image — canvas keeps only pixels inside the blob alpha.
+      4. The whole canvas element fades in/out via CSS opacity transition.
+    Lerp (factor 0.09) keeps movement smooth without feeling laggy.
+    ─────────────────────────────────────────────────────────────────────
+  -->
+  <script>
+  (function(){
+    var canvas = document.getElementById('contour-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+
+    /* ── Canvas sizing ───────────────────────────────────────────── */
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    /* ── Load background image ───────────────────────────────────── */
+    var img = new Image();
+    img.src = '../images/Gemini_Generated_Image_6carid6carid6car.png';
+    // We draw even before load; the image will appear once ready.
+
+    /* ── Lerp state ──────────────────────────────────────────────── */
+    var curX = -9999, curY = -9999;
+    var tgtX = -9999, tgtY = -9999;
+    var lerpS = 0.09;
+    var raf   = null;
+    var onPage = false;
+
+    /* ── Organic blob — smooth quadratic-bezier approach ────────────
+       N control points sit on a circle, each at a gently varied
+       radius. Between every pair of consecutive points the midpoint
+       lies ON the curve; quadraticCurveTo uses the control point to
+       pull the curve outward/inward slightly. The result is a smooth,
+       natural blob silhouette — no spikes, no jagged edges.
+
+       radii[] values are fixed proportions of baseR (subtle, ±15%).
+       Changing these values or the seed changes the "personality" of
+       the blob shape without making it look weird.
+    ─────────────────────────────────────────────────────────────────*/
+    var baseR  = 128;
+    var blobN  = 12; // more points = rounder; fewer = more pronounced bumps
+    // Fixed gentle radius multipliers — keep variation modest (0.87–1.13)
+    var radMult = [1.00, 0.91, 1.10, 0.88, 1.07, 0.93,
+                   1.11, 0.89, 1.05, 0.92, 1.08, 0.95];
+
+    /* Build the blob once at the origin; translate in drawFrame. */
+    function buildBlobPts(cx, cy) {
+      var pts = [];
+      for (var i = 0; i < blobN; i++) {
+        var angle = (i / blobN) * Math.PI * 2 - Math.PI / 2;
+        var r = baseR * radMult[i];
+        pts.push({ x: cx + Math.cos(angle) * r,
+                   y: cy + Math.sin(angle) * r });
+      }
+      return pts;
+    }
+
+    /* ── Draw one frame ──────────────────────────────────────────── */
+    function drawFrame(cx, cy) {
+      var w = canvas.width;
+      var h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (cx < -900) return; // cursor is off-page — leave canvas blank
+
+      /* Step 1 – Build smooth blob path with quadratic bezier curves.
+         Technique: midpoint between p[i] and p[i+1] lies on the curve;
+         p[i] itself is the bezier control point. This guarantees G1
+         continuity everywhere → no visible corners or kinks.           */
+      var pts = buildBlobPts(cx, cy);
+      var last = pts[blobN - 1];
+      var first = pts[0];
+
+      ctx.beginPath();
+      ctx.moveTo((last.x + first.x) / 2, (last.y + first.y) / 2);
+      for (var i = 0; i < blobN; i++) {
+        var cp   = pts[i];
+        var next = pts[(i + 1) % blobN];
+        ctx.quadraticCurveTo(
+          cp.x, cp.y,
+          (cp.x + next.x) / 2, (cp.y + next.y) / 2
+        );
+      }
+      ctx.closePath();
+
+      /* Step 2 – Fill blob with a radial gradient for soft feathering.
+         The gradient extends slightly beyond baseR to give a gradual
+         fade rather than a sudden cutoff at the jagged contour edge.  */
+      var outerR = baseR + 52; // gradient reach beyond core
+      var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerR);
+      grad.addColorStop(0,    'rgba(0,0,0,1.0)');   // fully opaque centre
+      grad.addColorStop(0.45, 'rgba(0,0,0,0.90)');
+      grad.addColorStop(0.72, 'rgba(0,0,0,0.60)');
+      grad.addColorStop(0.90, 'rgba(0,0,0,0.20)');
+      grad.addColorStop(1,    'rgba(0,0,0,0.0)');   // transparent rim
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      /* Step 3 – Composite: draw image only where blob alpha exists.
+         "source-in" keeps new draw pixels multiplied by existing alpha.
+         The blob's gradient alpha acts as the luminance-soft mask.      */
+      ctx.globalCompositeOperation = 'source-in';
+
+      /* Scale image to cover the full canvas (object-fit: cover math) */
+      if (img.naturalWidth > 0) {
+        var iA = img.naturalWidth / img.naturalHeight;
+        var cA = w / h;
+        var iw, ih, ix, iy;
+        if (iA > cA) {          // image is wider than canvas
+          ih = h; iw = ih * iA;
+          ix = (w - iw) / 2; iy = 0;
+        } else {                // image is taller than canvas
+          iw = w; ih = iw / iA;
+          ix = 0; iy = (h - ih) / 2;
+        }
+        ctx.drawImage(img, ix, iy, iw, ih);
+      }
+
+      /* Reset composite mode for next frame */
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* ── Animation loop (lerp + draw) ────────────────────────────── */
+    function loop() {
+      curX += (tgtX - curX) * lerpS;
+      curY += (tgtY - curY) * lerpS;
+      drawFrame(curX, curY);
+
+      var moving =
+        Math.abs(tgtX - curX) > 0.3 ||
+        Math.abs(tgtY - curY) > 0.3;
+
+      if (moving) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = null;
+        // Final frame at rest position
+        drawFrame(curX, curY);
+      }
+    }
+
+    /* ── Pointer events ──────────────────────────────────────────── */
+    document.addEventListener('mousemove', function(e) {
+      tgtX = e.clientX;
+      tgtY = e.clientY;
+      if (!onPage) {
+        onPage = true;
+        canvas.classList.add('active');
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+
+    document.addEventListener('mouseleave', function() {
+      onPage = false;
+      canvas.classList.remove('active');
+      tgtX = -9999;
+      tgtY = -9999;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+
+    /* ── Redraw after image loads (in case it wasn't ready at first) */
+    img.addEventListener('load', function() {
+      if (curX > -900) drawFrame(curX, curY);
+    });
+
+  })();
+  </script>
+
+  <script src="layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Category — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --header-bg:#d0e0b4; --header-border:rgba(60,100,30,.18); --nav-pill:#3a5626;
+  --green:#2e7d32; --green-dark:#1b5e20; --green-soft:#e8f5e9; --green-line:#a5d6a7;
+  --page-bg:#ffffff; --surface:#ffffff; --surface-alt:#f9fafb;
+  --border:#e8ede4; --border-mid:#d0ddc8; --text:#111827; --text-sub:#4b5563; --text-muted:#6b7280;
+  --pill-radius:100px; --card-radius:14px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05);
+  --shadow-md:0 4px 16px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.06);
+}
+body { font-family:'Outfit',sans-serif; background:var(--page-bg); color:var(--text); font-size:15px; line-height:1.6; }
+.site-header { background:var(--header-bg); border-bottom:1px solid var(--header-border); position:sticky; top:0; z-index:200; }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 32px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:58px; height:46px; border-radius:7px; overflow:hidden; flex-shrink:0; }
+.logo-thumb img { width:100%; height:100%; object-fit:cover; object-position:left center; display:block; }
+.logo-name { font-size:20px; font-weight:800; color:var(--text); letter-spacing:-.4px; }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-size:13.5px; font-weight:500; padding:8px 22px; border-radius:var(--pill-radius); text-decoration:none; transition:background .15s; }
+.nav-pill:hover { background:var(--green-dark); }
+.lang-btn { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:7px 16px; font-size:13.5px; font-weight:500; cursor:pointer; text-decoration:none; color:var(--text); }
+.breadcrumb-wrap { background:var(--surface-alt); border-bottom:1px solid var(--border); }
+.breadcrumb { max-width:1200px; margin:0 auto; padding:10px 32px; display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; }
+.breadcrumb a { color:var(--text-muted); text-decoration:none; }
+.breadcrumb a:hover { color:var(--green); text-decoration:underline; }
+.bc-sep { color:#c8d4c0; }
+.bc-now { color:var(--green); font-weight:600; }
+
+/* Back nav */
+.back-nav { max-width:900px; margin:0 auto; padding:18px 32px 0; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--text-sub); text-decoration:none; background:var(--surface-alt); border:1.5px solid var(--border); border-radius:var(--pill-radius); padding:6px 16px; transition:color .15s,border-color .15s,background .15s; }
+.back-link:hover { color:var(--green); border-color:var(--green-line); background:#f0f7f0; }
+.back-link svg { width:14px; height:14px; flex-shrink:0; }
+
+.page-hd { max-width:900px; margin:0 auto; padding:28px 32px 0; }
+.page-hd h1 { font-size:30px; font-weight:800; letter-spacing:-.6px; margin-bottom:8px; }
+.page-hd p  { font-size:14.5px; color:var(--text-sub); line-height:1.65; }
+.content { max-width:900px; margin:36px auto 80px; padding:0 32px; }
+.cat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+
+/* GlowCard */
+.cat-card {
+  --gcx:-600px; --gcy:-600px;
+  background:var(--surface); border:1.5px solid var(--border); border-radius:var(--card-radius);
+  padding:36px 32px 30px; text-decoration:none; color:inherit; display:flex; flex-direction:column;
+  box-shadow:var(--shadow-sm); position:relative; overflow:visible;
+  transition:transform .22s,box-shadow .22s,border-color .18s;
+  background-image:radial-gradient(220px 220px at var(--gcx) var(--gcy), rgba(46,125,50,.06) 0%, transparent 75%);
+}
+.cat-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-md); border-color:var(--green-line); }
+
+.gc-border {
+  pointer-events:none; position:absolute; inset:0; border-radius:var(--card-radius); padding:2px;
+  background:radial-gradient(200px 200px at var(--gcx) var(--gcy), rgba(46,125,50,.85) 0%, rgba(122,184,64,.5) 30%, transparent 70%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out; mask-composite:exclude;
+  opacity:0; transition:opacity .35s ease; z-index:2;
+}
+.cat-card:hover .gc-border { opacity:1; }
+
+/* Tooltip — image only, full image shown */
+.card-tooltip {
+  position:absolute; bottom:calc(100% + 14px); left:50%; transform:translateX(-50%) translateY(8px) scale(.97);
+  width:280px; background:#fff; border-radius:14px; border:1.5px solid var(--border-mid);
+  box-shadow:0 8px 32px rgba(0,0,0,.13),0 2px 8px rgba(0,0,0,.07);
+  opacity:0; pointer-events:none; transition:opacity .22s ease,transform .22s ease;
+  z-index:300; overflow:hidden; filter:drop-shadow(0 12px 28px rgba(40,70,30,.14));
+}
+.cat-card:hover .card-tooltip { opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+.card-tooltip-img { width:100%; height:auto; display:block; }
+.card-tooltip-arrow {
+  position:absolute; bottom:-6px; left:50%; transform:translateX(-50%) rotate(45deg);
+  width:12px; height:12px; background:#fff; border-right:1.5px solid var(--border-mid); border-bottom:1.5px solid var(--border-mid);
+}
+
+.cat-icon { width:56px; height:56px; background:var(--green-soft); border:1.5px solid var(--green-line); border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:22px; transition:background .2s,border-color .2s; }
+.cat-card:hover .cat-icon { background:var(--green); border-color:var(--green); }
+.cat-icon svg { width:28px; height:28px; fill:var(--green); transition:fill .2s; }
+.cat-card:hover .cat-icon svg { fill:#fff; }
+.cat-title { font-size:21px; font-weight:800; letter-spacing:-.4px; margin-bottom:8px; }
+.cat-desc  { font-size:13.5px; color:var(--text-sub); line-height:1.65; flex:1; margin-bottom:20px; }
+.cat-cta   { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:var(--green); }
+.cta-arrow { transition:transform .2s; }
+.cat-card:hover .cta-arrow { transform:translateX(5px); }
+
+.site-footer { background:var(--header-bg); border-top:1px solid var(--header-border); padding:32px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-size:15px; font-weight:700; margin-bottom:5px; }
+.footer-left p  { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:12px; }
+.inst-badge { background:#fff; border:1.5px solid var(--border-mid); border-radius:7px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; }
+.badge-e3d  { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:18px; border-top:1px solid var(--header-border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+.cat-card:nth-child(1){animation:fadeUp .38s .05s ease both}
+.cat-card:nth-child(2){animation:fadeUp .38s .13s ease both}
+
+@media(max-width:640px) { .cat-grid{grid-template-columns:1fr} .header-nav .nav-pill{display:none} }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="design-b1.html" class="logo">
+      <div class="logo-thumb"><img src="images/hub4lca_banner (1).png" alt="HUB4LCA"></div>
+      <span class="logo-name">HUB4LCA</span>
+    </a>
+    <nav class="header-nav">
+      <a href="scorecard-endpoint.html" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a><a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb">
+    <a href="design-b1.html">Home</a><span class="bc-sep">›</span>
+    <a href="design-b1.html">Building Archetypes</a><span class="bc-sep">›</span>
+    <span class="bc-now">Building Category</span>
+  </nav>
+</div>
+
+<div class="back-nav">
+  <a href="design-b1.html" class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Go back to all archetypes
+  </a>
+</div>
+
+<div class="page-hd">
+  <h1>Select Building Category</h1>
+  <p>Choose between residential and non-residential building archetypes. Each category contains scorecards covering all German climate regions and settlement structures.</p>
+</div>
+<div class="content">
+  <div class="cat-grid">
+
+    <a href="building-type.html" class="cat-card">
+      <div class="gc-border"></div>
+      <div class="card-tooltip" role="tooltip">
+        <img src="images/residential.png" alt="Residential Buildings" class="card-tooltip-img">
+        <div class="card-tooltip-arrow"></div>
+      </div>
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <h3 class="cat-title">Residential Buildings</h3>
+      <p class="cat-desc">Single-Family Houses, Multi-Family Houses and Apartment Blocks across North, South and East Germany — covering all age classes, adjacency types and facade constructions.</p>
+      <div class="cat-cta">Select Residential <span class="cta-arrow">→</span></div>
+    </a>
+
+    <a href="non-residential.html" class="cat-card">
+      <div class="gc-border"></div>
+      <div class="card-tooltip" role="tooltip">
+        <img src="images/Non-residential.png" alt="Non-Residential Buildings" class="card-tooltip-img">
+        <div class="card-tooltip-arrow"></div>
+      </div>
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12H4zm8-10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><rect x="8" y="14" width="8" height="7" rx="1"/></svg>
+      </div>
+      <h3 class="cat-title">Non-Residential Buildings</h3>
+      <p class="cat-desc">Office, retail, industrial and institutional building archetypes. Covering commercial and public-use typologies across all German regions.</p>
+      <div class="cat-cta">Select Non-Residential <span class="cta-arrow">→</span></div>
+    </a>
+
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a></div>
+      <div class="footer-logos"><span class="inst-badge badge-e3d">E3D · Lehrst.</span><span class="inst-badge badge-rwth">RWTH AACHEN</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script>
+(function() {
+  document.querySelectorAll('.cat-card').forEach(function(card) {
+    card.addEventListener('pointermove', function(e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--gcx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--gcy', (e.clientY - r.top) + 'px');
+    });
+    card.addEventListener('pointerleave', function() {
+      card.style.setProperty('--gcx', '-600px');
+      card.style.setProperty('--gcy', '-600px');
+    });
+  });
+})();
+</script>
+</body>
+</html>

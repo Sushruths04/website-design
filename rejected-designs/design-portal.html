@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option C — Clean Data Portal · HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:       #2e7d32;
+  --green-dark:  #1b5e20;
+  --green-pale:  #e8f5e9;
+  --green-line:  #a5d6a7;
+  --header-bg:   #d0e0b4;
+  --nav-pill:    #3a5626;
+  --border:      rgba(60,100,30,.18);
+  --text:        #111827;
+  --text-sub:    #374151;
+  --text-muted:  #6b7280;
+  --bg:          #ffffff;
+  --surface:     #f9fafb;
+  --rule:        #e5e7eb;
+}
+
+body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--text); font-size:15px; line-height:1.6; }
+
+/* ═══ HEADER ═══ */
+.site-header { background:var(--header-bg); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:200; }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 40px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:56px; height:44px; border-radius:7px; background:linear-gradient(135deg,#6fa840,#2f5e14); position:relative; overflow:hidden; }
+.logo-thumb::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0,rgba(255,255,255,.1) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0,rgba(255,255,255,.1) 1px,transparent 1px,transparent 18px); }
+.logo-name { font-size:20px; font-weight:800; letter-spacing:-.4px; color:var(--text); }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-size:13px; font-weight:500; padding:8px 20px; border-radius:100px; text-decoration:none; transition:background .15s; }
+.nav-pill:hover { background:var(--green-dark); }
+.lang-btn { display:flex; align-items:center; gap:7px; background:#fff; border:1.5px solid #c8d8b8; border-radius:100px; padding:7px 14px; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; color:var(--text); }
+
+/* ═══ DESIGN LABEL ═══ */
+.design-label { background:var(--text); color:#fff; text-align:center; padding:8px; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+
+/* ═══ BREADCRUMB ═══ */
+.bc-wrap { background:var(--surface); border-bottom:1px solid var(--rule); }
+.bc { max-width:1200px; margin:0 auto; padding:10px 40px; display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text-muted); }
+.bc a { color:var(--text-muted); text-decoration:none; }
+.bc a:hover { color:var(--green); }
+.bc-sep { color:#d1d5db; }
+.bc-now { color:var(--green); font-weight:600; }
+
+/* ═══ BIG STATS — front and center ═══ */
+.stats-hero { max-width:1200px; margin:0 auto; padding:52px 40px 40px; }
+.stats-eyebrow { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:28px; }
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--rule); border-radius:2px; }
+.stat-cell { padding:32px 28px; border-right:1px solid var(--rule); }
+.stat-cell:last-child { border-right:none; }
+.stat-num { font-family:'DM Mono',monospace; font-size:60px; font-weight:500; color:var(--green); line-height:1; margin-bottom:6px; }
+.stat-num.small { font-size:28px; margin-top:14px; }
+.stat-lbl { font-size:12px; font-weight:500; color:var(--text-muted); letter-spacing:.2px; }
+
+/* ═══ SECTION HEADING ═══ */
+.section-head { max-width:1200px; margin:0 auto; padding:0 40px; }
+.section-head-inner { display:flex; align-items:baseline; gap:20px; padding:20px 0 16px; border-top:2px solid var(--text); }
+.section-head h2 { font-size:13px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
+.section-head span { font-family:'DM Mono',monospace; font-size:12px; color:var(--text-muted); }
+
+/* ═══ STAGE LIST ROWS ═══ */
+.stage-list { max-width:1200px; margin:0 auto; padding:0 40px; }
+
+.stage-row {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:0;
+  border:1px solid var(--rule);
+  border-radius:2px;
+  margin-bottom:10px;
+  overflow:hidden;
+  text-decoration:none; color:inherit;
+  transition:border-color .18s, box-shadow .18s;
+  background:var(--bg);
+}
+.stage-row:hover { border-color:var(--green); box-shadow:0 0 0 1px var(--green); }
+
+/* Left: stage number column */
+.row-num {
+  background:var(--surface);
+  border-right:1px solid var(--rule);
+  padding:0 24px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  transition:background .18s;
+  min-width:80px;
+}
+.stage-row:hover .row-num { background:var(--green); }
+.num-label { font-family:'DM Mono',monospace; font-size:22px; font-weight:500; color:var(--text-muted); transition:color .18s; }
+.stage-row:hover .num-label { color:#fff; }
+
+/* Middle: content */
+.row-content { padding:22px 28px; display:flex; align-items:flex-start; gap:24px; }
+.row-img {
+  width:88px; height:66px; border-radius:4px; flex-shrink:0;
+  background:#f0f4ec; border:1px dashed #c8d8b8;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+}
+.row-img-icon { font-size:18px; opacity:.45; }
+.row-img-lbl  { font-size:9px; color:var(--text-muted); letter-spacing:.2px; text-align:center; }
+.row-text { flex:1; }
+.row-badge { display:inline-flex; align-items:center; gap:4px; background:var(--green); color:#fff; font-size:10px; font-weight:700; padding:2px 8px; border-radius:2px; letter-spacing:.3px; margin-bottom:7px; }
+.row-title { font-size:18px; font-weight:700; letter-spacing:-.3px; margin-bottom:5px; }
+.row-desc  { font-size:13px; color:var(--text-sub); line-height:1.6; }
+
+/* Right: actions */
+.row-actions { border-left:1px solid var(--rule); padding:0 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; flex-shrink:0; min-width:160px; }
+.btn-primary {
+  display:flex; align-items:center; justify-content:center;
+  background:var(--green); color:#fff;
+  font-size:13px; font-weight:600; padding:9px 18px;
+  border-radius:4px; text-decoration:none; width:100%;
+  transition:background .15s;
+}
+.btn-primary:hover { background:var(--green-dark); }
+.btn-ghost {
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; color:var(--text-sub);
+  font-size:12.5px; font-weight:500; padding:8px 18px;
+  border-radius:4px; border:1px solid var(--rule);
+  text-decoration:none; width:100%;
+  transition:border-color .15s, color .15s;
+}
+.btn-ghost:hover { border-color:var(--green); color:var(--green); }
+
+/* Arrow indicator */
+.row-arrow { font-size:20px; color:var(--text-muted); transition:transform .2s,color .2s; }
+.stage-row:hover .row-arrow { transform:translateX(4px); color:var(--green); }
+
+/* ═══ DOWNLOAD ═══ */
+.dl-section { max-width:1200px; margin:36px auto 0; padding:0 40px 72px; }
+.dl-inner { display:flex; align-items:center; gap:18px; border:1px solid var(--rule); border-left:4px solid var(--green); padding:18px 24px; }
+.dl-icon { font-size:22px; }
+.dl-text h4 { font-size:14px; font-weight:700; margin-bottom:2px; }
+.dl-text p  { font-size:12.5px; color:var(--text-sub); }
+.dl-cta { margin-left:auto; background:var(--green); color:#fff; font-size:13px; font-weight:600; padding:9px 20px; border-radius:4px; text-decoration:none; transition:background .15s; flex-shrink:0; }
+.dl-cta:hover { background:var(--green-dark); }
+
+/* ═══ FOOTER ═══ */
+.site-footer { background:var(--header-bg); border-top:1px solid var(--border); padding:32px 40px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-size:14.5px; font-weight:700; margin-bottom:4px; }
+.footer-left p  { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:10px; }
+.inst-badge { background:#fff; border:1.5px solid #c8d8b8; border-radius:4px; padding:5px 12px; font-size:11.5px; font-weight:700; letter-spacing:.5px; }
+.badge-rwth { color:#003366; }
+.badge-e3d  { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:11.5px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+.stage-row { animation:fadeUp .35s ease both; }
+.stage-row:nth-child(1){animation-delay:.04s}
+.stage-row:nth-child(2){animation-delay:.10s}
+.stage-row:nth-child(3){animation-delay:.16s}
+
+@media(max-width:900px) {
+  .stats-row { grid-template-columns:repeat(2,1fr); }
+  .stat-cell:nth-child(2) { border-right:none; }
+  .stat-cell:nth-child(3) { border-top:1px solid var(--rule); }
+  .stage-row { grid-template-columns:1fr; }
+  .row-num { border-right:none; border-bottom:1px solid var(--rule); padding:14px; min-width:auto; }
+  .row-actions { border-left:none; border-top:1px solid var(--rule); flex-direction:row; padding:14px 24px; }
+  .header-nav .nav-pill { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="design-label">DESIGN OPTION C — Clean Data Portal</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="archetypes.html" class="logo">
+      <div class="logo-thumb"></div>
+      <span class="logo-name">HUB4LCA</span>
+    </a>
+    <nav class="header-nav">
+      <a href="scorecard-endpoint.html" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+
+<div class="bc-wrap">
+  <nav class="bc">
+    <a href="archetypes.html">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-now">Building Archetypes</span>
+  </nav>
+</div>
+
+<!-- STATS FIRST — data portal pattern -->
+<div class="stats-hero">
+  <p class="stats-eyebrow">Dataset at a glance</p>
+  <div class="stats-row">
+    <div class="stat-cell"><div class="stat-num">977</div><div class="stat-lbl">Building Archetypes</div></div>
+    <div class="stat-cell"><div class="stat-num">15</div><div class="stat-lbl">Typological Districts</div></div>
+    <div class="stat-cell"><div class="stat-num">10</div><div class="stat-lbl">Age Classes</div></div>
+    <div class="stat-cell"><div class="stat-num small">CC BY 4.0</div><div class="stat-lbl">Open License</div></div>
+  </div>
+</div>
+
+<!-- SECTION HEADING -->
+<div class="section-head">
+  <div class="section-head-inner">
+    <h2>Archetype Stages</h2>
+    <span>3 stages · All completed</span>
+  </div>
+</div>
+
+<!-- STAGE ROWS — list-based instead of card grid -->
+<div class="stage-list">
+
+  <a href="building-type.html" class="stage-row">
+    <div class="row-num"><span class="num-label">01</span></div>
+    <div class="row-content">
+      <div class="row-img">
+        <span class="row-img-icon">🏛️</span>
+        <span class="row-img-lbl">IMAGE</span>
+      </div>
+      <div class="row-text">
+        <span class="row-badge">✓ Completed</span>
+        <h3 class="row-title">Archetypes Pre-simulation</h3>
+        <p class="row-desc">Initial building archetype analysis and data collection phase — baseline typologies for North, South and East Germany.</p>
+      </div>
+    </div>
+    <div class="row-actions">
+      <a href="building-type.html" class="btn-primary">View Scorecards</a>
+      <a href="#" class="btn-ghost">Explore Schema</a>
+      <span class="row-arrow">›</span>
+    </div>
+  </a>
+
+  <a href="building-type.html" class="stage-row">
+    <div class="row-num"><span class="num-label">02</span></div>
+    <div class="row-content">
+      <div class="row-img">
+        <span class="row-img-icon">📊</span>
+        <span class="row-img-lbl">IMAGE</span>
+      </div>
+      <div class="row-text">
+        <span class="row-badge">✓ Completed</span>
+        <h3 class="row-title">Archetypes Post-simulation</h3>
+        <p class="row-desc">Refined archetypes after full energy simulation and validation — covering all age classes and adjacency configurations.</p>
+      </div>
+    </div>
+    <div class="row-actions">
+      <a href="building-type.html" class="btn-primary">View Scorecards</a>
+      <a href="#" class="btn-ghost">Explore Schema</a>
+      <span class="row-arrow">›</span>
+    </div>
+  </a>
+
+  <a href="building-type.html" class="stage-row">
+    <div class="row-num"><span class="num-label">03</span></div>
+    <div class="row-content">
+      <div class="row-img">
+        <span class="row-img-icon">🗺️</span>
+        <span class="row-img-lbl">IMAGE</span>
+      </div>
+      <div class="row-text">
+        <span class="row-badge">✓ Completed</span>
+        <h3 class="row-title">District Archetypes</h3>
+        <p class="row-desc">Urban district-level archetype modelling — settlement structure and growth patterns across German municipalities.</p>
+      </div>
+    </div>
+    <div class="row-actions">
+      <a href="building-type.html" class="btn-primary">View Scorecards</a>
+      <a href="#" class="btn-ghost">Explore Schema</a>
+      <span class="row-arrow">›</span>
+    </div>
+  </a>
+
+</div>
+
+<div class="dl-section">
+  <div class="dl-inner">
+    <span class="dl-icon">⬇️</span>
+    <div class="dl-text">
+      <h4>Download Complete Dataset</h4>
+      <p>All archetypes, raw data and database schemas — available on Zenodo.</p>
+    </div>
+    <a href="https://zenodo.org/records/18984314" target="_blank" class="dl-cta">Get from Zenodo</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact">
+        <a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="#" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>

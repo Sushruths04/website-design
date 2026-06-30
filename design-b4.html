@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B4 Lumen — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #2e7d32; --green-dark: #1b5e20; --green-mid: #4a7c59;
+  --green-soft: #f0f5ec; --green-line: #b8d4b4;
+  --hero-bg: #0d2614;
+  --nav-pill: #3a5626;
+  --text: #1c1a16; --text-sub: #5a5347; --text-muted: #8a7f72;
+  --border: #ddd6c8; --border-mid: #ccc0b0;
+  --card-radius: 14px; --pill-radius: 100px;
+  --shadow-card: 0 4px 16px rgba(60,50,30,.07), 0 16px 48px rgba(60,50,30,.08);
+  --shadow-hover: 0 16px 48px rgba(46,125,50,.14), 0 32px 80px rgba(60,50,30,.09);
+}
+
+body {
+  font-family: 'Outfit', sans-serif; color: var(--text); font-size: 15px; line-height: 1.6;
+  background: #faf8f4; overflow-x: hidden; min-height: 100vh;
+}
+
+/* ── Sticky Header ── */
+.site-header {
+  background: rgba(216,230,192,.94);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(60,100,30,.14);
+  position: sticky; top: 0; z-index: 200;
+}
+.header-inner { max-width:1200px; margin:0 auto; padding:0 32px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:56px; height:44px; border-radius:8px; overflow:hidden; flex-shrink:0; }
+.logo-thumb img { width:100%; height:100%; object-fit:cover; object-position:left center; display:block; }
+.logo-name { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--text); }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-size:13px; font-weight:500; padding:7px 20px; border-radius:var(--pill-radius); text-decoration:none; transition:background .15s; }
+.nav-pill:hover { background:var(--green-dark); }
+.lang-btn { display:flex; align-items:center; gap:6px; background:#fff; border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:6px 14px; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; color:var(--text); }
+
+/* ══════════════════════════════════════════════
+   DARK HERO ZONE
+══════════════════════════════════════════════ */
+.hero-zone {
+  background: var(--hero-bg);
+  position: relative; overflow: hidden;
+  padding-bottom: 72px;
+}
+
+/* Radial ambient glow in hero */
+.hero-zone::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 100% at 90% -5%,  rgba(45,165,55,.32) 0%, transparent 52%),
+    radial-gradient(ellipse 60% 70%  at 10% 115%, rgba(30,110,40,.24) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60%  at 50% 80%,  rgba(20, 80,30,.16) 0%, transparent 55%);
+}
+
+/* Diagonal light-ray sweep — slow movement across dark hero */
+.hero-zone::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    -52deg,
+    transparent         0px,
+    transparent         60px,
+    rgba(255,255,255,.012) 60px,
+    rgba(255,255,255,.012) 120px
+  );
+  animation: raySweep 18s linear infinite;
+}
+@keyframes raySweep {
+  from { background-position: 0 0; }
+  to   { background-position: 240px 0; }
+}
+
+/* Decorative circles — top-right corner of hero zone */
+.hero-deco {
+  position: absolute; top: -130px; right: -130px;
+  width: 480px; height: 480px;
+  pointer-events: none;
+}
+.hero-deco-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(80,200,80,.10);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.hero-deco-ring:nth-child(1) { width: 460px; height: 460px; }
+.hero-deco-ring:nth-child(2) { width: 360px; height: 360px; border-color: rgba(80,200,80,.07); }
+.hero-deco-ring:nth-child(3) { width: 260px; height: 260px; border-color: rgba(80,200,80,.12); border-width: 1.5px; }
+
+/* Hero content */
+.hero {
+  position: relative; z-index: 1;
+  max-width: 900px; margin: 0 auto;
+  padding: 76px 32px 0;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: #78dd74;
+  background: rgba(50,145,50,.18); border: 1px solid rgba(90,200,80,.25);
+  display: inline-block; padding: 4px 14px; border-radius: var(--pill-radius);
+  margin-bottom: 24px;
+  animation: fadeUp .45s .08s ease both;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif; font-size: 62px; font-weight: 300;
+  line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 18px;
+  color: rgba(255,255,255,.96);
+  animation: fadeUp .5s .18s ease both;
+}
+.hero h1 em { font-style: italic; color: #88e87a; }
+
+.hero p {
+  font-size: 16px; color: rgba(255,255,255,.62); line-height: 1.75;
+  max-width: 560px; margin: 0 auto 48px;
+  animation: fadeUp .5s .28s ease both;
+}
+
+/* Stats strip inside hero */
+.hero-stats {
+  display: inline-flex; align-items: center; gap: 0;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px; overflow: hidden;
+  animation: fadeUp .5s .38s ease both;
+}
+.h-stat {
+  padding: 18px 32px; text-align: center;
+}
+.h-stat + .h-stat {
+  border-left: 1px solid rgba(255,255,255,.08);
+}
+.h-stat-val {
+  font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600;
+  color: #88e87a; line-height: 1; margin-bottom: 4px;
+}
+.h-stat-label {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,.38);
+}
+
+/* ══════════════════════════════════════════════
+   WAVE SEPARATOR
+══════════════════════════════════════════════ */
+.wave-sep {
+  display: block; line-height: 0; background: var(--hero-bg); margin-bottom: -1px;
+}
+.wave-sep svg { display: block; width: 100%; height: 56px; }
+
+/* ══════════════════════════════════════════════
+   LIGHT CONTENT AREA — cards overlap wave
+══════════════════════════════════════════════ */
+.content-section {
+  background: #faf8f4;
+  padding: 0 32px 80px;
+}
+
+.content-inner {
+  max-width: 900px; margin: 0 auto;
+  padding-top: 40px;
+}
+
+.section-label {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+}
+.section-label-line {
+  flex: 1; height: 1px; background: var(--border);
+}
+.section-label-text {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stage-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+
+/* Cards with inset left accent bar via box-shadow trick */
+.stage-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 38px 34px 30px 34px;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-card), inset 4px 0 0 var(--green);
+  position: relative; overflow: hidden;
+  transition: transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s ease, background .2s;
+}
+
+/* Large faded stage number — decorative background element */
+.stage-card::before {
+  content: attr(data-num);
+  position: absolute; bottom: -14px; right: 18px;
+  font-family: 'Cormorant Garamond', serif; font-size: 120px; font-weight: 700;
+  color: rgba(46,125,50,.048); line-height: 1;
+  pointer-events: none; user-select: none; z-index: 0;
+}
+
+.stage-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover), inset 5px 0 0 #3db340;
+  background: #fdfff9;
+}
+
+.stage-num { font-family:'DM Mono',monospace; font-size:11px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:20px; position:relative; z-index:1; }
+
+.stage-icon {
+  width: 58px; height: 58px; border-radius: 13px;
+  background: var(--green-soft); border: 1.5px solid var(--green-line);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+  position: relative; z-index: 1;
+  transition: background .22s, border-color .22s, box-shadow .22s, transform .22s;
+}
+.stage-icon svg { width: 26px; height: 26px; fill: var(--green); transition: fill .2s; }
+.stage-card:hover .stage-icon { background:var(--green); border-color:var(--green); box-shadow:0 4px 16px rgba(46,125,50,.28); transform:scale(1.05); }
+.stage-card:hover .stage-icon svg { fill: #fff; }
+
+.stage-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; letter-spacing:-.2px; margin-bottom:8px; line-height:1.2; position:relative; z-index:1; }
+.stage-sub { font-family:'DM Mono',monospace; font-size:11px; color:var(--green); background:var(--green-soft); border:1px solid var(--green-line); border-radius:var(--pill-radius); padding:3px 10px; display:inline-block; margin-bottom:14px; position:relative; z-index:1; }
+.stage-desc { font-size:14px; color:var(--text-sub); line-height:1.7; flex:1; margin-bottom:24px; position:relative; z-index:1; }
+
+/* CTA with arrow circle button */
+.stage-cta { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--green); position:relative; z-index:1; }
+.cta-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--green-line); background: var(--green-soft);
+  font-size: 14px; line-height: 1;
+  transition: transform .25s cubic-bezier(.22,1,.36,1), background .2s, border-color .2s, color .2s;
+}
+.stage-card:hover .cta-arrow { transform: translateX(5px); background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ── Footer ── */
+.site-footer { background:rgba(216,230,192,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid rgba(60,100,30,.14); padding:32px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; margin-bottom:5px; }
+.footer-left p { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:10px; }
+.inst-badge { background:#fff; border:1.5px solid var(--border-mid); border-radius:7px; padding:5px 12px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; } .badge-e3d { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:16px; border-top:1px solid rgba(100,130,60,.12); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+.stage-card:nth-child(1) { animation:fadeUp .48s .48s ease both; }
+.stage-card:nth-child(2) { animation:fadeUp .48s .62s ease both; }
+
+.design-badge { position:fixed; bottom:24px; right:24px; z-index:9999; background:var(--nav-pill); color:#fff; font-size:11.5px; font-weight:700; font-family:'DM Mono',monospace; letter-spacing:1px; padding:8px 16px; border-radius:var(--pill-radius); box-shadow:0 4px 16px rgba(0,0,0,.2); pointer-events:none; }
+
+@media(max-width:680px) {
+  .stage-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:42px; }
+  .hero-stats { flex-direction:column; }
+  .h-stat + .h-stat { border-left:none; border-top:1px solid rgba(255,255,255,.08); }
+  .header-nav .nav-pill { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="design-badge">B4 · Lumen</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo"><div class="logo-thumb"><img src="images/hub4lca_banner (1).png" alt="HUB4LCA"></div><span class="logo-name">HUB4LCA</span></a>
+    <nav class="header-nav">
+      <a href="#" class="nav-pill">District LCA Tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Dark hero zone ── -->
+<div class="hero-zone">
+  <div class="hero-deco">
+    <div class="hero-deco-ring"></div>
+    <div class="hero-deco-ring"></div>
+    <div class="hero-deco-ring"></div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Building Archetype Database</div>
+    <h1>Explore Building<br><em>Archetypes</em></h1>
+    <p>Select a simulation stage to access Germany's most comprehensive residential LCA archetype dataset — covering all climate regions, settlement structures, and construction periods.</p>
+
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-val" data-target="977">977</div>
+        <div class="h-stat-label">Scorecards</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">3</div>
+        <div class="h-stat-label">Regions</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">3</div>
+        <div class="h-stat-label">Building Types</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">2</div>
+        <div class="h-stat-label">Settlement Sizes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wave SVG separator -->
+<div class="wave-sep">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C240,56 480,56 720,28 C960,0 1200,0 1440,28 L1440,56 L0,56 Z" fill="#faf8f4"/>
+  </svg>
+</div>
+
+<!-- ── Light content area ── -->
+<div class="content-section">
+  <div class="content-inner">
+
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span class="section-label-text">Select Dataset Stage</span>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="stage-grid">
+
+      <a href="category-select.html" class="stage-card" data-num="02">
+        <div class="stage-num">Stage 02</div>
+        <div class="stage-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <h3 class="stage-title">Post-Simulation Archetypes</h3>
+        <span class="stage-sub">977 Scorecards</span>
+        <p class="stage-desc">Validated life cycle assessment results for Single-Family Houses, Multi-Family Houses and Apartment Blocks across all German climate regions and settlement structures.</p>
+        <div class="stage-cta">Browse Archetypes <span class="cta-arrow">→</span></div>
+      </a>
+
+      <div class="stage-card" data-num="03" style="opacity:.5;pointer-events:none;">
+        <div class="stage-num">Stage 03</div>
+        <div class="stage-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <h3 class="stage-title">District Archetypes</h3>
+        <span class="stage-sub">Coming Q3 2026</span>
+        <p class="stage-desc">Aggregated district-level LCA profiles combining multiple building archetypes into neighbourhood-scale environmental impact models for urban planning support.</p>
+        <div class="stage-cta" style="color:var(--text-muted)">Dataset in preparation <span class="cta-arrow" style="background:transparent;border-color:var(--border);color:var(--text-muted)">→</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA — Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a></div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>

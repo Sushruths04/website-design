@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B3 Terrain — HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #2e7d32; --green-dark: #1b5e20; --green-mid: #4a7c59;
+  --green-soft: #f0f5ec; --green-line: #b8d4b4;
+  --header-bg: #d8e6c0; --header-border: rgba(60,100,30,.14);
+  --nav-pill: #3a5626;
+  --text: #1c1a16; --text-sub: #5a5347; --text-muted: #8a7f72;
+  --border: #ddd6c8; --border-mid: #ccc0b0;
+  --card-radius: 16px; --pill-radius: 100px;
+  --shadow-sm: 0 2px 8px rgba(60,50,30,.07), 0 8px 24px rgba(60,50,30,.06);
+  --shadow-md: 0 12px 40px rgba(60,50,30,.12), 0 30px 80px rgba(60,50,30,.08);
+  --shadow-tilt: 0 20px 60px rgba(46,125,50,.16), 0 8px 24px rgba(60,50,30,.09);
+  /* Mouse-driven background light — updated by JS */
+  --mx: -1200px; --my: -1200px;
+}
+
+body {
+  font-family:'Outfit',sans-serif; color:var(--text); font-size:15px; line-height:1.6;
+  background-color: #f5f2ec;
+  min-height: 100vh; overflow-x: hidden;
+}
+
+/* ── Mouse-driven ambient light (fixed layer, reacts to cursor) ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(
+      ellipse 780px 650px at var(--mx) var(--my),
+      rgba(46,125,50,.18) 0%,
+      rgba(90,150,55,.08) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 420px 380px at calc(var(--mx) - 120px) calc(var(--my) + 100px),
+      rgba(122,184,64,.10) 0%,
+      transparent 65%
+    );
+  transition: background 0.05s linear;
+}
+
+/* ── Animated blob background ── */
+.bg-blobs {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+.blob-1 {
+  width: 500px; height: 500px;
+  background: rgba(46,125,50,.16);
+  top: -80px; left: -80px;
+  animation: blobFloat1 22s ease-in-out infinite;
+}
+.blob-2 {
+  width: 400px; height: 400px;
+  background: rgba(122,184,64,.11);
+  top: 25%; right: -60px;
+  animation: blobFloat2 28s ease-in-out infinite;
+}
+.blob-3 {
+  width: 350px; height: 350px;
+  background: rgba(184,212,180,.18);
+  bottom: -60px; right: 18%;
+  filter: blur(110px);
+  animation: blobFloat3 24s ease-in-out infinite;
+}
+.blob-4 {
+  width: 450px; height: 450px;
+  background: rgba(60,110,45,.09);
+  bottom: 8%; left: -100px;
+  animation: blobFloat4 32s ease-in-out infinite;
+}
+.blob-5 {
+  width: 280px; height: 280px;
+  background: rgba(150,200,100,.08);
+  top: 18%; left: 33%;
+  filter: blur(70px);
+  animation: blobFloat5 19s ease-in-out infinite;
+}
+@keyframes blobFloat1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(80px,60px) scale(1.05); }
+  66%     { transform: translate(30px,110px) scale(.96); }
+}
+@keyframes blobFloat2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  40%     { transform: translate(-90px,50px) scale(1.08); }
+  72%     { transform: translate(-40px,-70px) scale(.96); }
+}
+@keyframes blobFloat3 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  30%     { transform: translate(-60px,-80px) scale(1.04); }
+  65%     { transform: translate(50px,-40px) scale(.97); }
+}
+@keyframes blobFloat4 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  35%     { transform: translate(70px,-60px) scale(1.06); }
+  70%     { transform: translate(100px,40px) scale(.94); }
+}
+@keyframes blobFloat5 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(-50px,-50px) scale(1.1); }
+}
+
+/* ── Header ── */
+.site-header {
+  background: rgba(216,230,192,.96);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--header-border);
+  position: sticky; top: 0; z-index: 200;
+}
+.header-inner { max-width:1200px; margin:0 auto; padding:0 32px; height:68px; display:flex; align-items:center; gap:12px; position:relative; z-index:1; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:56px; height:44px; border-radius:8px; overflow:hidden; flex-shrink:0; }
+.logo-thumb img { width:100%; height:100%; object-fit:cover; object-position:left center; display:block; }
+.logo-name { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--text); }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-size:13px; font-weight:500; padding:7px 20px; border-radius:var(--pill-radius); text-decoration:none; transition:background .15s; }
+.nav-pill:hover { background:var(--green-dark); }
+.lang-btn { display:flex; align-items:center; gap:6px; background:#fff; border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:6px 14px; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; color:var(--text); }
+
+/* ── Hero ── */
+.hero {
+  max-width:900px; margin:0 auto; padding:80px 32px 0;
+  text-align:center; position:relative; z-index:1;
+}
+.hero-eyebrow {
+  font-family:'DM Mono',monospace; font-size:11px; font-weight:500; letter-spacing:2px;
+  text-transform:uppercase; color:var(--green-mid);
+  background:var(--green-soft); border:1px solid var(--green-line);
+  display:inline-block; padding:4px 14px; border-radius:var(--pill-radius); margin-bottom:28px;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif; font-size:58px; font-weight:300;
+  line-height:1.1; letter-spacing:-1px; margin-bottom:18px; color:var(--text);
+}
+.hero h1 em { font-style:italic; color:var(--green); }
+.hero p { font-size:16px; color:var(--text-sub); line-height:1.75; max-width:560px; margin:0 auto 56px; }
+
+/* ── Stage grid — 3D perspective container ── */
+.content { max-width:900px; margin:0 auto 80px; padding:0 32px; position:relative; z-index:1; }
+.stage-grid {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 28px;
+  perspective: 1000px;
+}
+
+.stage-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 40px 36px 32px;
+  text-decoration:none; color:inherit; display:flex; flex-direction:column;
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow .25s ease, border-color .2s;
+}
+/* Green accent bar */
+.stage-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--green), #7ab840);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.stage-card:hover::before { transform:scaleX(1); }
+
+/* Corner dot texture echo */
+.stage-card::after {
+  content:''; position:absolute; right:0; bottom:0;
+  width:100px; height:100px;
+  background-image: radial-gradient(circle, rgba(90,140,65,.22) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  pointer-events:none; border-radius:0 0 var(--card-radius) 0;
+}
+
+.stage-num { font-family:'DM Mono',monospace; font-size:11px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:20px; }
+.stage-icon {
+  width:60px; height:60px; border-radius:14px;
+  background:var(--green-soft); border:1.5px solid var(--green-line);
+  display:flex; align-items:center; justify-content:center; margin-bottom:24px;
+  transition:background .22s, border-color .22s, box-shadow .22s;
+}
+.stage-icon svg { width:28px; height:28px; fill:var(--green); transition:fill .2s; }
+.stage-card:hover .stage-icon { background:var(--green); border-color:var(--green); box-shadow:0 4px 16px rgba(46,125,50,.28); }
+.stage-card:hover .stage-icon svg { fill:#fff; }
+.stage-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; letter-spacing:-.2px; margin-bottom:8px; line-height:1.2; }
+.stage-sub { font-family:'DM Mono',monospace; font-size:11px; color:var(--green); background:var(--green-soft); border:1px solid var(--green-line); border-radius:var(--pill-radius); padding:3px 10px; display:inline-block; margin-bottom:14px; }
+.stage-desc { font-size:14px; color:var(--text-sub); line-height:1.7; flex:1; margin-bottom:24px; }
+.stage-cta { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--green); }
+.cta-arrow { display:inline-block; transition:transform .25s cubic-bezier(.22,1,.36,1); }
+.stage-card:hover .cta-arrow { transform:translateX(6px); }
+
+/* ── GlowCard spotlight — active card only ── */
+.glow-card {
+  --gcx: -600px;
+  --gcy: -600px;
+  background-color: #fff;
+  background-image: radial-gradient(
+    220px 220px at var(--gcx) var(--gcy),
+    rgba(46,125,50,.07) 0%,
+    transparent 75%
+  );
+}
+.gc-border {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  padding: 2px;
+  background: radial-gradient(
+    200px 200px at var(--gcx) var(--gcy),
+    rgba(46,125,50,.85) 0%,
+    rgba(122,184,64,.5) 30%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .35s ease;
+  z-index: 2;
+}
+.glow-card:hover .gc-border { opacity: 1; }
+
+/* ── Footer ── */
+.site-footer { background:rgba(216,230,192,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--header-border); padding:32px; position:relative; z-index:1; }
+
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; margin-bottom:5px; }
+.footer-left p { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:10px; }
+.inst-badge { background:#fff; border:1.5px solid var(--border-mid); border-radius:7px; padding:5px 12px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; } .badge-e3d { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:16px; border-top:1px solid rgba(100,130,60,.12); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+.hero { animation:fadeUp .5s .05s ease both; }
+.stage-card:nth-child(1) { animation:fadeUp .45s .25s ease both; }
+.stage-card:nth-child(2) { animation:fadeUp .45s .38s ease both; }
+
+.design-badge { position:fixed; bottom:24px; right:24px; z-index:9999; background:var(--nav-pill); color:#fff; font-size:11.5px; font-weight:700; font-family:'DM Mono',monospace; letter-spacing:1px; padding:8px 16px; border-radius:var(--pill-radius); box-shadow:0 4px 16px rgba(0,0,0,.2); pointer-events:none; }
+
+@media(max-width:680px) { .stage-grid{grid-template-columns:1fr;perspective:none} .hero h1{font-size:42px} .header-nav .nav-pill{display:none} }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+</div>
+
+<div class="design-badge">B3 · Terrain</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo"><div class="logo-thumb"><img src="images/hub4lca_banner (1).png" alt="HUB4LCA"></div><span class="logo-name">HUB4LCA</span></a>
+    <nav class="header-nav">
+      <a href="#" class="nav-pill">District LCA Tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Building Archetype Database</div>
+  <h1>Explore Building<br><em>Archetypes</em></h1>
+  <p>Select a simulation stage to access Germany's most comprehensive residential LCA archetype dataset — covering all climate regions, settlement structures, and construction periods.</p>
+</div>
+
+<div class="content">
+  <div class="stage-grid">
+
+    <a href="category-select.html" class="stage-card glow-card" id="card1">
+      <div class="gc-border" aria-hidden="true"></div>
+      <div class="stage-num">Stage 02</div>
+      <div class="stage-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </div>
+      <h3 class="stage-title">Post-Simulation Archetypes</h3>
+      <span class="stage-sub">977 Scorecards</span>
+      <p class="stage-desc">Validated life cycle assessment results for Single-Family Houses, Multi-Family Houses and Apartment Blocks across all German climate regions and settlement structures.</p>
+      <div class="stage-cta">Browse Archetypes <span class="cta-arrow">→</span></div>
+    </a>
+
+    <div class="stage-card" style="opacity:.55;pointer-events:none;">
+      <div class="stage-num">Stage 03</div>
+      <div class="stage-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <h3 class="stage-title">District Archetypes</h3>
+      <span class="stage-sub">Coming Q3 2026</span>
+      <p class="stage-desc">Aggregated district-level LCA profiles combining multiple building archetypes into neighbourhood-scale environmental impact models for urban planning support.</p>
+      <div class="stage-cta" style="color:var(--text-muted)">Dataset in preparation</div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA — Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="https://www.linkedin.com/in/maximilian-schildt-952888195/" target="_blank">LinkedIn</a></div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+
+/* Background mouse-light — updates --mx/--my on :root so body::after follows the cursor */
+(function() {
+  var root = document.documentElement;
+  document.addEventListener('mousemove', function(e) {
+    root.style.setProperty('--mx', e.clientX + 'px');
+    root.style.setProperty('--my', e.clientY + 'px');
+  });
+  document.addEventListener('mouseleave', function() {
+    root.style.setProperty('--mx', '-1200px');
+    root.style.setProperty('--my', '-1200px');
+  });
+})();
+
+/* 3D perspective card tilt on mousemove */
+(function() {
+  var MAX = 9;
+  document.querySelectorAll('.stage-card').forEach(function(card) {
+    if (card.style.pointerEvents === 'none') return;
+    card.addEventListener('mousemove', function(e) {
+      var r = card.getBoundingClientRect();
+      var dx = ((e.clientX - r.left) / r.width  - 0.5) * 2;
+      var dy = ((e.clientY - r.top)  / r.height - 0.5) * 2;
+      card.style.transition = 'transform .08s ease-out, box-shadow .25s, border-color .2s';
+      card.style.transform = 'perspective(900px) rotateY(' + (dx*MAX) + 'deg) rotateX(' + (-dy*MAX) + 'deg) translateY(-6px)';
+      card.style.boxShadow = 'var(--shadow-tilt)';
+      card.style.borderColor = 'var(--green-line)';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, border-color .2s';
+      card.style.transform = 'perspective(900px) rotateY(0) rotateX(0) translateY(0)';
+      card.style.boxShadow = '';
+      card.style.borderColor = '';
+    });
+  });
+})();
+
+/* GlowCard spotlight — tracks cursor within card1 */
+(function() {
+  var gc = document.getElementById('card1');
+  gc.addEventListener('pointermove', function(e) {
+    var r = gc.getBoundingClientRect();
+    gc.style.setProperty('--gcx', (e.clientX - r.left) + 'px');
+    gc.style.setProperty('--gcy', (e.clientY - r.top)  + 'px');
+  });
+  gc.addEventListener('pointerleave', function() {
+    gc.style.setProperty('--gcx', '-600px');
+    gc.style.setProperty('--gcy', '-600px');
+  });
+})();
+</script>
+
+</body>
+</html>

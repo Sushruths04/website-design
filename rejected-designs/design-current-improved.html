@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option D — Current Improved · HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --header-bg:   #d0e0b4;
+  --header-border: rgba(60,100,30,.18);
+  --nav-pill:    #3a5626;
+  --green:       #2e7d32;
+  --green-dark:  #1b5e20;
+  --green-mid:   #4caf50;
+  --green-soft:  #e8f5e9;
+  --green-line:  #a5d6a7;
+  --page-bg:     #ffffff;
+  --surface:     #ffffff;
+  --surface-alt: #f9fafb;
+  --border:      #e8ede4;
+  --border-mid:  #d0ddc8;
+  --text:        #111827;
+  --text-sub:    #4b5563;
+  --text-muted:  #6b7280;
+  --pill-radius: 100px;
+  --card-radius: 16px;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.05);
+  --shadow-md:   0 4px 20px rgba(0,0,0,.09), 0 14px 44px rgba(0,0,0,.07);
+}
+
+body { font-family:'Outfit',sans-serif; background:var(--page-bg); color:var(--text); font-size:15px; line-height:1.6; }
+
+/* ═══ HEADER ═══ */
+.site-header { background:var(--header-bg); border-bottom:1px solid var(--header-border); position:sticky; top:0; z-index:200; }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 40px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:58px; height:46px; border-radius:8px; overflow:hidden; flex-shrink:0; position:relative; background:linear-gradient(135deg,#6fa840 0%,#4a7e28 45%,#2f5e14 100%); }
+.logo-thumb::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.11) 1px,transparent 1px,transparent 18px); }
+.logo-name { font-size:20px; font-weight:900; color:var(--text); letter-spacing:-.5px; }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:500; padding:8px 22px; border-radius:var(--pill-radius); text-decoration:none; border:none; cursor:pointer; white-space:nowrap; transition:background .15s,transform .12s; }
+.nav-pill:hover { background:var(--green-dark); transform:translateY(-1px); }
+.lang-btn { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--border-mid); border-radius:var(--pill-radius); padding:7px 16px; font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; margin-left:4px; text-decoration:none; color:var(--text); }
+.lang-btn:hover { border-color:var(--green-line); }
+
+/* ═══ DESIGN LABEL ═══ */
+.design-label { background:#1b5e20; color:#fff; text-align:center; padding:8px; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+
+/* ═══ BREADCRUMB ═══ */
+.breadcrumb-wrap { background:var(--surface-alt); border-bottom:1px solid var(--border); }
+.breadcrumb { max-width:1200px; margin:0 auto; padding:10px 40px; display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); }
+.breadcrumb a { color:var(--text-muted); text-decoration:none; }
+.breadcrumb a:hover { color:var(--green); text-decoration:underline; }
+.bc-sep { color:#c8d4c0; }
+.bc-now { color:var(--green); font-weight:600; }
+
+/* ═══ PAGE INTRO ═══ */
+.page-intro { max-width:1200px; margin:0 auto; padding:52px 40px 0; text-align:center; }
+.page-intro-eyebrow { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px; }
+.page-intro h1 { font-size:38px; font-weight:900; letter-spacing:-1px; color:var(--text); margin-bottom:10px; }
+.page-intro p { font-size:15px; font-weight:400; color:var(--text-sub); }
+.page-intro p a { color:var(--green); font-weight:600; }
+
+/* ═══ STAGE CARDS ═══ */
+.stages { max-width:1200px; margin:36px auto 0; padding:0 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+
+.stage-card {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--card-radius);
+  overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:var(--shadow-sm);
+  transition:transform .24s ease,box-shadow .24s ease,border-color .18s;
+}
+.stage-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-md); border-color:var(--green-line); }
+
+/* Card header */
+.card-header { padding:18px 22px 14px; display:flex; align-items:center; justify-content:space-between; }
+.card-stage-label { display:flex; align-items:center; gap:12px; }
+.stage-icon-circle { width:42px; height:42px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.stage-icon-circle svg { fill:white; width:20px; height:20px; }
+.stage-num { font-size:21px; font-weight:800; color:var(--green); letter-spacing:-.4px; }
+.badge { display:inline-flex; align-items:center; gap:5px; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:4px 11px; border-radius:var(--pill-radius); }
+.badge::before { content:'✓'; font-weight:900; font-size:9px; }
+
+/* Improved image placeholder */
+.card-img-wrap { margin:0 16px; height:188px; border-radius:10px; overflow:hidden; position:relative; background:#edf2e8; border:1.5px dashed #c4d6b8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; transition:border-color .2s; }
+.stage-card:hover .card-img-wrap { border-color:var(--green-line); border-style:solid; }
+.img-placeholder-icon { font-size:36px; opacity:.4; }
+.img-placeholder-title { font-size:11.5px; font-weight:600; color:var(--text-muted); letter-spacing:.3px; }
+.img-placeholder-sub { font-size:10.5px; color:#b0c4a8; }
+
+/* Card body */
+.card-body { padding:18px 22px 24px; flex:1; display:flex; flex-direction:column; }
+.card-title { font-size:17px; font-weight:800; color:var(--text); margin-bottom:7px; letter-spacing:-.3px; }
+.card-desc  { font-size:13.5px; color:var(--text-sub); line-height:1.6; flex:1; margin-bottom:20px; }
+.card-meta  { display:flex; gap:8px; margin-bottom:16px; }
+.meta-tag { background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--pill-radius); padding:2px 10px; font-size:11px; color:var(--text-muted); }
+.card-btns  { display:flex; flex-direction:column; gap:9px; }
+
+.btn-filled {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--green); color:#fff; text-decoration:none;
+  font-family:'Outfit',sans-serif; font-size:14px; font-weight:600;
+  padding:12px 0; border-radius:var(--pill-radius);
+  transition:background .15s,transform .12s; border:none; cursor:pointer;
+}
+.btn-filled:hover { background:var(--green-dark); transform:translateY(-1px); }
+.btn-ghost {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  background:#fff; color:var(--text); text-decoration:none;
+  font-family:'Outfit',sans-serif; font-size:14px; font-weight:600;
+  padding:11px 0; border-radius:var(--pill-radius);
+  border:1.5px solid var(--border-mid);
+  transition:border-color .15s,background .15s; cursor:pointer;
+}
+.btn-ghost:hover { border-color:var(--green); background:var(--green-soft); }
+
+/* ═══ STATS ROW ═══ */
+.stats-row { max-width:1200px; margin:40px auto 0; padding:0 40px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.stat-cell { background:var(--surface-alt); border:1.5px solid var(--border); border-radius:12px; padding:22px 20px; text-align:center; transition:border-color .2s,transform .2s; }
+.stat-cell:hover { border-color:var(--green-line); transform:translateY(-2px); }
+.stat-val { font-size:32px; font-weight:900; color:var(--green); line-height:1; margin-bottom:5px; letter-spacing:-1px; }
+.stat-lbl { font-size:12px; font-weight:500; color:var(--text-muted); }
+
+/* ═══ DOWNLOAD ═══ */
+.dl-banner { max-width:1200px; margin:28px auto 0; padding:0 40px 72px; }
+.dl-inner { background:var(--green-soft); border:1.5px solid var(--green-line); border-radius:var(--card-radius); padding:22px 30px; display:flex; align-items:center; gap:18px; }
+.dl-icon { font-size:24px; flex-shrink:0; }
+.dl-text h4 { font-size:15px; font-weight:700; margin-bottom:3px; }
+.dl-text p  { font-size:13px; color:var(--text-sub); }
+.dl-cta { margin-left:auto; flex-shrink:0; display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; text-decoration:none; font-size:13.5px; font-weight:600; padding:11px 24px; border-radius:var(--pill-radius); transition:background .15s,transform .12s; }
+.dl-cta:hover { background:var(--green-dark); transform:translateY(-1px); }
+
+/* ═══ FOOTER ═══ */
+.site-footer { background:var(--header-bg); border-top:1px solid var(--header-border); padding:36px 40px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-size:15px; font-weight:700; margin-bottom:5px; }
+.footer-left p  { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:12px; }
+.inst-badge { background:#fff; border:1.5px solid var(--border-mid); border-radius:7px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:.4px; }
+.badge-rwth { color:#003366; }
+.badge-e3d  { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:18px; border-top:1px solid var(--header-border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+.footer-bottom a:hover { text-decoration:underline; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+.stage-card { animation:fadeUp .4s ease both; }
+.stage-card:nth-child(1){animation-delay:.05s}
+.stage-card:nth-child(2){animation-delay:.13s}
+.stage-card:nth-child(3){animation-delay:.21s}
+
+@media(max-width:960px) { .stages{grid-template-columns:1fr} .stats-row{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:640px) { .header-nav .nav-pill{display:none} .stages,.stats-row,.dl-banner{padding-left:20px;padding-right:20px} .dl-inner{flex-direction:column} .dl-cta{margin-left:0} .footer-inner{flex-direction:column} .footer-right{align-items:flex-start} }
+</style>
+</head>
+<body>
+
+<div class="design-label">DESIGN OPTION D — Current Design Improved</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="archetypes.html" class="logo">
+      <div class="logo-thumb"></div>
+      <span class="logo-name">HUB4LCA</span>
+    </a>
+    <nav class="header-nav">
+      <a href="scorecard-endpoint.html" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="nav-pill">Privacy Policy</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb">
+    <a href="archetypes.html">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-now">Building Archetypes</span>
+  </nav>
+</div>
+
+<div class="page-intro">
+  <p class="page-intro-eyebrow">HUB4LCA · E3D Institute · RWTH Aachen</p>
+  <h1>Building Archetypes</h1>
+  <p>Cradle-to-Grave LCA archetypes for German residential buildings. Attributional &amp; source-based. — <a href="https://zenodo.org/records/18984314" target="_blank">Download on Zenodo</a></p>
+</div>
+
+<div class="stages">
+
+  <div class="stage-card">
+    <div class="card-header">
+      <div class="card-stage-label">
+        <div class="stage-icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14H3zm7-10H8v2h2v-2zm0 4H8v2h2v-2zm4-4h-2v2h2v-2zm0 4h-2v2h2v-2zM10 21v-4H8v4h2zm4 0h-2v-4h2v4zm4-4h-2v2h2v-2zm0-4h-2v2h2v-2z"/></svg>
+        </div>
+        <span class="stage-num">Stage 1</span>
+      </div>
+      <span class="badge">Completed</span>
+    </div>
+    <!-- Improved placeholder — clearly labeled, intentional -->
+    <div class="card-img-wrap">
+      <span class="img-placeholder-icon">🏛️</span>
+      <span class="img-placeholder-title">Pre-simulation Overview</span>
+      <span class="img-placeholder-sub">Image · Aerial view will appear here</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Archetypes Pre-simulation</h3>
+      <p class="card-desc">Initial building archetype analysis and data collection phase, establishing baseline typologies across all German regions.</p>
+      <div class="card-meta">
+        <span class="meta-tag">Residential</span>
+        <span class="meta-tag">320 archetypes</span>
+      </div>
+      <div class="card-btns">
+        <a href="building-type.html" class="btn-filled">📄 &nbsp;View Scorecards</a>
+        <a href="#"                  class="btn-ghost">🗄️ &nbsp;Explore Schema</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-card">
+    <div class="card-header">
+      <div class="card-stage-label">
+        <div class="stage-icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.5c.5-1 .75-1.75 1.5-2.5 1.5 1.5 4 2.5 6.5 2.5s5-1 6.5-2.5c.75.75 1 1.5 1.5 2.5h1.68C20.5 15 18 6 17 8zm-4.5 9.5c-1.5 0-3.14-.78-4.3-1.9C9.5 14 11 11 12.5 9c1.5 2 3 5 3.8 6.6-1.16 1.12-2.8 1.9-3.8 1.9z"/></svg>
+        </div>
+        <span class="stage-num">Stage 2</span>
+      </div>
+      <span class="badge">Completed</span>
+    </div>
+    <div class="card-img-wrap">
+      <span class="img-placeholder-icon">📊</span>
+      <span class="img-placeholder-title">Post-simulation Results</span>
+      <span class="img-placeholder-sub">Image · Simulation output will appear here</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Archetypes Post-simulation</h3>
+      <p class="card-desc">Refined archetypes following full energy simulation, validation and quality-assurance across all building age classes.</p>
+      <div class="card-meta">
+        <span class="meta-tag">Post-sim</span>
+        <span class="meta-tag">480 archetypes</span>
+      </div>
+      <div class="card-btns">
+        <a href="building-type.html" class="btn-filled">📄 &nbsp;View Scorecards</a>
+        <a href="#"                  class="btn-ghost">🗄️ &nbsp;Explore Schema</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-card">
+    <div class="card-header">
+      <div class="card-stage-label">
+        <div class="stage-icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+        </div>
+        <span class="stage-num">Stage 3</span>
+      </div>
+      <span class="badge">Completed</span>
+    </div>
+    <div class="card-img-wrap">
+      <span class="img-placeholder-icon">🗺️</span>
+      <span class="img-placeholder-title">District Aerial View</span>
+      <span class="img-placeholder-sub">Image · District map will appear here</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">District Archetypes</h3>
+      <p class="card-desc">Urban district-level archetype modelling across North, South and East German settlement and growth patterns.</p>
+      <div class="card-meta">
+        <span class="meta-tag">Districts</span>
+        <span class="meta-tag">177 archetypes</span>
+      </div>
+      <div class="card-btns">
+        <a href="building-type.html" class="btn-filled">📄 &nbsp;View Scorecards</a>
+        <a href="#"                  class="btn-ghost">🗄️ &nbsp;Explore Schema</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="stats-row">
+  <div class="stat-cell"><div class="stat-val">977</div><div class="stat-lbl">Building Archetypes</div></div>
+  <div class="stat-cell"><div class="stat-val">15</div><div class="stat-lbl">Typological Districts</div></div>
+  <div class="stat-cell"><div class="stat-val">10</div><div class="stat-lbl">Age Classes</div></div>
+  <div class="stat-cell"><div class="stat-val" style="font-size:20px;margin-top:6px">CC BY 4.0</div><div class="stat-lbl">Open License</div></div>
+</div>
+
+<div class="dl-banner">
+  <div class="dl-inner">
+    <span class="dl-icon">⬇️</span>
+    <div class="dl-text">
+      <h4>Download Complete Dataset</h4>
+      <p>All archetypes, raw data and database schemas available on Zenodo.</p>
+    </div>
+    <a href="https://zenodo.org/records/18984314" target="_blank" class="dl-cta">Get from Zenodo →</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact">
+        <a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="#" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>

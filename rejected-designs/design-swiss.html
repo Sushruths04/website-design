@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option A — Swiss Precision · HUB4LCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:       #2e7d32;
+  --green-dark:  #1b5e20;
+  --green-pale:  #e8f5e9;
+  --green-line:  #a5d6a7;
+  --header-bg:   #d0e0b4;
+  --nav-pill:    #3a5626;
+  --border:      rgba(60,100,30,.18);
+  --text:        #0d1117;
+  --text-sub:    #374151;
+  --text-muted:  #6b7280;
+  --bg:          #ffffff;
+  --rule:        #e2e8df;
+  --pill-r:      100px;
+}
+
+body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--text); font-size:15px; line-height:1.6; }
+
+/* ═══ HEADER ═══ */
+.site-header { background:var(--header-bg); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:200; }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 40px; height:68px; display:flex; align-items:center; gap:12px; }
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-thumb { width:56px; height:44px; border-radius:6px; background:linear-gradient(135deg,#6fa840,#2f5e14); position:relative; overflow:hidden; }
+.logo-thumb::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0,rgba(255,255,255,.1) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0,rgba(255,255,255,.1) 1px,transparent 1px,transparent 18px); }
+.logo-name { font-size:20px; font-weight:900; letter-spacing:-.5px; color:var(--text); }
+.header-nav { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-pill { background:var(--nav-pill); color:#fff; font-size:13px; font-weight:500; padding:8px 20px; border-radius:var(--pill-r); text-decoration:none; transition:background .15s; }
+.nav-pill:hover { background:var(--green-dark); }
+.lang-btn { display:flex; align-items:center; gap:7px; background:#fff; border:1.5px solid #c8d8b8; border-radius:var(--pill-r); padding:7px 14px; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; color:var(--text); }
+
+/* ═══ DESIGN LABEL ═══ */
+.design-label { background:var(--green); color:#fff; text-align:center; padding:8px; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+
+/* ═══ BREADCRUMB ═══ */
+.bc-wrap { background:#f8faf6; border-bottom:1px solid var(--rule); }
+.bc { max-width:1200px; margin:0 auto; padding:10px 40px; display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text-muted); }
+.bc a { color:var(--text-muted); text-decoration:none; }
+.bc a:hover { color:var(--green); }
+.bc-sep { color:#c8d4c0; }
+.bc-now { color:var(--green); font-weight:600; }
+
+/* ═══ PAGE HERO ═══ */
+.hero { max-width:1200px; margin:0 auto; padding:56px 40px 16px; }
+.hero-rule { width:40px; height:3px; background:var(--green); margin-bottom:20px; }
+.hero h1 { font-size:36px; font-weight:900; letter-spacing:-1px; line-height:1.1; margin-bottom:10px; }
+.hero p   { font-size:15px; color:var(--text-sub); max-width:560px; }
+.hero p a { color:var(--green); font-weight:600; }
+
+/* ═══ STAGE CARDS — Swiss grid ═══ */
+.stages { max-width:1200px; margin:44px auto 0; padding:0 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--rule); }
+
+.stage-card {
+  border-right:1px solid var(--rule);
+  padding:0;
+  display:flex; flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  transition:background .2s;
+}
+.stage-card:last-child { border-right:none; }
+.stage-card:hover { background:#fafcf9; }
+
+/* Big decorative stage number */
+.stage-num-bg {
+  position:absolute; top:-10px; right:16px;
+  font-size:100px; font-weight:900; line-height:1;
+  color:rgba(46,125,50,.06); letter-spacing:-4px;
+  pointer-events:none; user-select:none;
+  font-family:'Outfit',sans-serif;
+}
+
+/* Green left accent border */
+.card-accent { width:4px; background:var(--green); flex-shrink:0; }
+.card-inner { padding:28px 24px 26px; display:flex; flex-direction:column; flex:1; }
+
+/* Top row: stage label + badge */
+.card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.stage-id { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--green); }
+.stage-done { display:inline-flex; align-items:center; gap:4px; background:var(--green); color:#fff; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:3px; letter-spacing:.3px; }
+
+/* Image placeholder — looks like a real image slot */
+.card-img {
+  width:100%; height:160px; margin-bottom:18px;
+  background:#f0f4ec;
+  border:1.5px dashed #c8d8b8;
+  border-radius:4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  transition:border-color .2s;
+}
+.stage-card:hover .card-img { border-color:var(--green-line); }
+.img-icon { font-size:28px; opacity:.45; }
+.img-label { font-size:10.5px; color:var(--text-muted); font-weight:500; letter-spacing:.3px; }
+
+.card-title { font-size:16.5px; font-weight:700; letter-spacing:-.3px; margin-bottom:6px; }
+.card-desc  { font-size:13px; color:var(--text-sub); line-height:1.6; flex:1; margin-bottom:20px; }
+
+/* Buttons */
+.card-btns { display:flex; flex-direction:column; gap:8px; }
+.btn-primary {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  background:var(--green); color:#fff;
+  font-size:13.5px; font-weight:600;
+  padding:11px 0; border-radius:3px;
+  text-decoration:none; border:none; cursor:pointer;
+  transition:background .15s;
+}
+.btn-primary:hover { background:var(--green-dark); }
+.btn-secondary {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  background:transparent; color:var(--green);
+  font-size:13.5px; font-weight:600;
+  padding:10px 0; border-radius:3px;
+  border:1.5px solid var(--green-line);
+  text-decoration:none; cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.btn-secondary:hover { border-color:var(--green); background:var(--green-pale); }
+
+/* Each card is a flex row (accent bar + inner) */
+.stage-card-wrap { display:flex; height:100%; }
+
+/* ═══ STATS — horizontal rule style ═══ */
+.stats { max-width:1200px; margin:0 auto; padding:0 40px; border:1px solid var(--rule); border-top:none; }
+.stats-inner { display:grid; grid-template-columns:repeat(4,1fr); }
+.stat { padding:24px; border-right:1px solid var(--rule); }
+.stat:last-child { border-right:none; }
+.stat-val { font-size:36px; font-weight:900; color:var(--green); letter-spacing:-1.5px; line-height:1; margin-bottom:4px; }
+.stat-lbl { font-size:11.5px; color:var(--text-muted); font-weight:500; letter-spacing:.2px; }
+
+/* ═══ DOWNLOAD ═══ */
+.dl-section { max-width:1200px; margin:40px auto 0; padding:0 40px 72px; }
+.dl-inner {
+  border:1.5px solid var(--rule);
+  border-left:4px solid var(--green);
+  border-radius:3px;
+  padding:20px 24px;
+  display:flex; align-items:center; gap:16px;
+}
+.dl-icon { font-size:22px; }
+.dl-text h4 { font-size:14.5px; font-weight:700; margin-bottom:2px; }
+.dl-text p  { font-size:13px; color:var(--text-sub); }
+.dl-cta { margin-left:auto; background:var(--green); color:#fff; font-size:13px; font-weight:600; padding:10px 22px; border-radius:3px; text-decoration:none; transition:background .15s; flex-shrink:0; }
+.dl-cta:hover { background:var(--green-dark); }
+
+/* ═══ FOOTER ═══ */
+.site-footer { background:var(--header-bg); border-top:1px solid var(--border); padding:32px 40px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.footer-left h4 { font-size:14.5px; font-weight:700; margin-bottom:4px; }
+.footer-left p  { font-size:13px; color:var(--text-sub); line-height:1.75; }
+.footer-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-contact { font-size:13px; color:var(--text-sub); }
+.footer-contact a { color:var(--green); text-decoration:none; font-weight:500; }
+.footer-logos { display:flex; gap:10px; }
+.inst-badge { background:#fff; border:1.5px solid #c8d8b8; border-radius:4px; padding:5px 12px; font-size:11.5px; font-weight:700; letter-spacing:.5px; }
+.badge-rwth { color:#003366; }
+.badge-e3d  { color:var(--green-dark); }
+.footer-bottom { max-width:1200px; margin:20px auto 0; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:11.5px; color:var(--text-muted); }
+.footer-bottom a { color:var(--green); text-decoration:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+.stage-card { animation:fadeUp .35s ease both; }
+.stage-card:nth-child(1){animation-delay:.04s}
+.stage-card:nth-child(2){animation-delay:.10s}
+.stage-card:nth-child(3){animation-delay:.16s}
+
+@media(max-width:900px) {
+  .stages,.stats-inner { grid-template-columns:1fr; }
+  .stage-card { border-right:none; border-bottom:1px solid var(--rule); }
+  .stat { border-right:none; border-bottom:1px solid var(--rule); }
+  .header-nav .nav-pill { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="design-label">DESIGN OPTION A — Swiss Precision</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="archetypes.html" class="logo">
+      <div class="logo-thumb"></div>
+      <span class="logo-name">HUB4LCA</span>
+    </a>
+    <nav class="header-nav">
+      <a href="scorecard-endpoint.html" class="nav-pill">District LCA tool</a>
+      <a href="#" class="nav-pill">The Project</a>
+      <a href="#" class="nav-pill">The Institute</a>
+      <a href="#" class="nav-pill">Contact</a>
+      <a href="#" class="lang-btn">🇬🇧 English ▾</a>
+    </nav>
+  </div>
+</header>
+
+<div class="bc-wrap">
+  <nav class="bc">
+    <a href="archetypes.html">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-now">Building Archetypes</span>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="hero-rule"></div>
+  <h1>Building Archetypes</h1>
+  <p>Cradle-to-Grave LCA archetypes for German residential buildings. Attributional &amp; source-based. — <a href="https://zenodo.org/records/18984314" target="_blank">Download dataset</a></p>
+</div>
+
+<div class="stages">
+
+  <div class="stage-card">
+    <div class="stage-num-bg">01</div>
+    <div class="stage-card-wrap">
+      <div class="card-accent"></div>
+      <div class="card-inner">
+        <div class="card-top">
+          <span class="stage-id">Stage 01</span>
+          <span class="stage-done">✓ Completed</span>
+        </div>
+        <div class="card-img">
+          <span class="img-icon">🏛️</span>
+          <span class="img-label">IMAGE · Pre-simulation overview</span>
+        </div>
+        <h3 class="card-title">Archetypes Pre-simulation</h3>
+        <p class="card-desc">Initial building archetype analysis and data collection phase, establishing baseline typologies.</p>
+        <div class="card-btns">
+          <a href="building-type.html" class="btn-primary">View Scorecards →</a>
+          <a href="#" class="btn-secondary">Explore Schema</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-card">
+    <div class="stage-num-bg">02</div>
+    <div class="stage-card-wrap">
+      <div class="card-accent"></div>
+      <div class="card-inner">
+        <div class="card-top">
+          <span class="stage-id">Stage 02</span>
+          <span class="stage-done">✓ Completed</span>
+        </div>
+        <div class="card-img">
+          <span class="img-icon">📊</span>
+          <span class="img-label">IMAGE · Post-simulation results</span>
+        </div>
+        <h3 class="card-title">Archetypes Post-simulation</h3>
+        <p class="card-desc">Refined archetypes after full simulation, validation and quality-assurance process.</p>
+        <div class="card-btns">
+          <a href="building-type.html" class="btn-primary">View Scorecards →</a>
+          <a href="#" class="btn-secondary">Explore Schema</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-card">
+    <div class="stage-num-bg">03</div>
+    <div class="stage-card-wrap">
+      <div class="card-accent"></div>
+      <div class="card-inner">
+        <div class="card-top">
+          <span class="stage-id">Stage 03</span>
+          <span class="stage-done">✓ Completed</span>
+        </div>
+        <div class="card-img">
+          <span class="img-icon">🗺️</span>
+          <span class="img-label">IMAGE · District aerial view</span>
+        </div>
+        <h3 class="card-title">District Archetypes</h3>
+        <p class="card-desc">Urban district-level archetype modelling and analysis for German settlement structures.</p>
+        <div class="card-btns">
+          <a href="building-type.html" class="btn-primary">View Scorecards →</a>
+          <a href="#" class="btn-secondary">Explore Schema</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-val">977</div><div class="stat-lbl">Building Archetypes</div></div>
+    <div class="stat"><div class="stat-val">15</div><div class="stat-lbl">Typological Districts</div></div>
+    <div class="stat"><div class="stat-val">10</div><div class="stat-lbl">Age Classes</div></div>
+    <div class="stat"><div class="stat-val" style="font-size:22px;padding-top:7px">CC BY 4.0</div><div class="stat-lbl">Open License</div></div>
+  </div>
+</div>
+
+<div class="dl-section">
+  <div class="dl-inner">
+    <span class="dl-icon">⬇️</span>
+    <div class="dl-text">
+      <h4>Download Complete Dataset</h4>
+      <p>All archetypes, raw data and database schemas available on Zenodo.</p>
+    </div>
+    <a href="https://zenodo.org/records/18984314" target="_blank" class="dl-cta">Get from Zenodo</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <h4>HUBLCA – Heuristic Urban Building Modelling for Life Cycle Assessment</h4>
+      <p>Project duration: 01/2024 – 12/2026<br>German Research Foundation (DFG) – Grant No. 531801923</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact">
+        <a href="mailto:schildt@e3d.rwth-aachen.de">schildt@e3d.rwth-aachen.de</a> | <a href="#" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-logos">
+        <span class="inst-badge badge-e3d">E3D · Lehrst.</span>
+        <span class="inst-badge badge-rwth">RWTH AACHEN</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Scorecard data licensed under <a href="https://spdx.org/licenses/CC-BY-4.0.html" target="_blank">CC BY 4.0</a></span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>
