@@ -1,6 +1,6 @@
-<img src="docs/media/header.webp" width="100%" alt="Design studies. Five looks for one building-data website.">
+<img src="docs/media/header.webp" width="100%" alt="Design studies. Five website designs for the HUB4LCA platform.">
 
-**Same content, five moods.** Before building the HUB4LCA website, I drew it several ways, from light and airy to dark and dramatic.
+Five designs for the HUB4LCA website, from light and airy to dark and dramatic. All use the same content.
 
 | B1 | B3 | B4 |
 |---|---|---|
